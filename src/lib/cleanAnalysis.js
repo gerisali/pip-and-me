@@ -67,6 +67,16 @@ export function cleanAnalysis(a, childText, mode = 'talk') {
   };
 }
 
+// Super sentence card: must come from her newest message and really change something (not just I'm/I am, colour/color).
+export function cleanSuper(s, childText) {
+  if (!s || typeof s !== 'object' || !s.said || !s.better || !childText) return null;
+  if (!partOf(s.said, childText)) return null;
+  const flat = (x) => expand(String(x || '').replace(/\(.*?\)/g, '')).replace(/[ .!?,]/g, '');
+  if (flat(s.said) === flat(s.better)) return null;
+  if (String(s.better).split(/\s+/).length > 16) return null; // keep cards short
+  return { said: String(s.said), better: String(s.better).trim(), tip_tr: s.tip_tr ? String(s.tip_tr).slice(0, 120) : '', type: s.type || '' };
+}
+
 // Saved events: clean their analysis against the text the child produced in that event.
 export function cleanEvent(e) {
   if (!e || !e.analysis) return e;

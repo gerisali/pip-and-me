@@ -51,10 +51,12 @@ export function mockChat(mode, ctx, messages) {
     };
   }
   if (mode === 'story') {
+    const fixed = (last.charAt(0).toUpperCase() + last.slice(1) + (/[.!?]$/.test(last) ? '' : '.')).replace(/\bI have breakfast morning\b/, 'I have breakfast in the morning');
     return {
       reply: 'What a great page! What colour is it?',
       emotion: 'surprised',
-      page_text: last.charAt(0).toUpperCase() + last.slice(1) + (/[.!?]$/.test(last) ? '' : '.'),
+      page_text: fixed,
+      tip_tr: fixed !== last ? 'Cümleye büyük harfle başlar, noktayla bitiririz.' : '',
       analysis,
       mock: true,
     };
@@ -63,5 +65,8 @@ export function mockChat(mode, ctx, messages) {
   if (analysis.used_turkish) reply = 'Hmm, is that a Zoot song? Can you say it in English?';
   else if (analysis.word_count === 1) reply = `${last.trim()}? Wow! Can you tell me in a sentence?`;
   if (n >= (ctx.maxTurns || 16)) reply = 'Thank you! You taught me so much today. Goodbye for now!';
-  return { reply, emotion: pick(['happy', 'curious', 'surprised'], n), analysis, mock: true };
+  // demo Super sentence: "my name Bilge" → "My name is Bilge."
+  const m = ctx.superAllowed && /\bmy name (?!is\b)(\w+)/i.exec(last);
+  const super_sentence = m ? { said: last, better: `My name is ${m[1]}.`, tip_tr: 'İngilizcede "is" unutulmaz: My name is ...', type: 'be_missing' } : null;
+  return { reply, emotion: pick(['happy', 'curious', 'surprised'], n), analysis, super_sentence, mock: true };
 }
