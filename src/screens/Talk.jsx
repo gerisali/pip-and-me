@@ -11,6 +11,7 @@ import { applyAnalysis, addStars } from '../lib/learner.js';
 import { markPlanItem } from '../lib/content.js';
 import { buildCtx } from '../lib/ctx.js';
 import { useSession } from '../lib/session.js';
+import { SuperCard, FixIt } from '../components/Feedback.jsx';
 
 const MAX_TURNS = 14;
 
@@ -66,6 +67,8 @@ function Conversation({ mission }) {
   const [ended, setEnded] = useState(null);
   const [pipState, setPipState] = useState('happy');
   const started = useRef(Date.now());
+  const msgsRef = useRef(msgs);
+  useEffect(() => { msgsRef.current = msgs; }, [msgs]);
   const scroller = useRef(null);
 
   useEffect(() => {
@@ -84,6 +87,10 @@ function Conversation({ mission }) {
       return speak(again);
     }
     const next = [...msgs, { role: 'child', text }];
+    const childIdx = next.length - 1;
+    // at most one Super sentence card every 3 of her turns
+    const recentChild = msgs.filter((m) => m.role === 'child').slice(-2);
+    const superAllowed = !recentChild.some((m) => m.sup);
     setMsgs(next);
     setBusy(true);
     setPipState('thinking');
@@ -93,9 +100,12 @@ function Conversation({ mission }) {
         mission,
         turn: childTurns + 1,
         maxTurns: minutes > settings.sessionMinutes - 3 ? childTurns + 1 : MAX_TURNS,
+        superAllowed,
       });
-      const r = await chat('talk', ctx, next);
-      setMsgs((m) => [...m, { role: 'pip', text: r.reply }]);
+      const r = await chat('talk', ctx, next.map(({ role, text: t }) => ({ role, text: t })));
+      const sup = r.super_sentence || null;
+      setMsgs((m) => [...m.map((x, i) => (i === childIdx && sup ? { ...x, sup } : x)), { role: 'pip', text: r.reply }]);
+      if (sup) await events.add({ type: 'super_sentence', said: sup.said, better: sup.better, errorType: sup.type, session, week: pack?.id });
       setPipState(r.emotion === 'surprised' ? 'surprised' : 'happy');
       await events.add({
         type: 'talk_turn', session, missionId: mission.id, childText: text, pipText: r.reply,
@@ -113,23 +123,25 @@ function Conversation({ mission }) {
   }
 
   async function finish(count) {
-    const said = typeof count === 'number' ? count : msgs.filter((m) => m.role === 'child').length;
+    const all = msgsRef.current;
+    const said = typeof count === 'number' ? count : all.filter((m) => m.role === 'child').length;
     const stars = await addStars(said >= 6 ? 3 : said >= 3 ? 2 : 1);
     if (mission.id !== 'free') {
       const d = await kv.get('missionsDone', []);
       await kv.set('missionsDone', Array.from(new Set([...d, mission.id])));
     }
     await markPlanItem('talk', settings.daysPerWeek);
-    setEnded({ said, stars });
+    setEnded({ said, stars, fixIt: fixItSentences(all, pack, settings) });
   }
 
   if (ended) {
     return (
       <div className="screen center-col">
-        <Pip state="happy" size={200} customImage={customImage} />
+        <Pip state="happy" size={160} customImage={customImage} />
         <h2>Great talk! <Icon name="star" size={26} className="star-icon" /></h2>
         <p>You said <b>{ended.said}</b> things to {settings.characterName} today.</p>
         <p className="muted">Bugün {settings.characterName}'e {ended.said} şey anlattın!</p>
+        <FixIt sentences={ended.fixIt} session={session} />
         <button className="btn primary big" onClick={() => go('home')}>Back home</button>
       </div>
     );
@@ -156,8 +168,11 @@ function Conversation({ mission }) {
 
       <div className="chat" ref={scroller}>
         {msgs.map((m, i) => (
-          <div key={i} className={`msg ${m.role}`}>
-            {m.role === 'pip' && !showText ? <span className="hidden-words"><Icon name="speaker" size={18} /> …</span> : m.text}
+          <div key={i} className={`msg-wrap ${m.role}`}>
+            <div className={`msg ${m.role}`}>
+              {m.role === 'pip' && !showText ? <span className="hidden-words"><Icon name="speaker" size={18} /> …</span> : m.text}
+            </div>
+            {m.sup && <SuperCard sup={m.sup} session={session} />}
           </div>
         ))}
         {busy && <div className="msg pip typing">…</div>}
@@ -211,4 +226,15 @@ function Conversation({ mission }) {
       </div>
     </div>
   );
+}
+
+// Fix it! uses her own Super sentences from this talk; topped up from the week pack.
+function fixItSentences(msgs, pack, settings) {
+  const own = [...new Set(msgs.filter((m) => m.sup).map((m) => m.sup.better))];
+  const name = settings.childName || 'Bilge';
+  const fallback = (pack?.fixIt?.length ? pack.fixIt : [`My name is ${name}.`, 'I go to sleep at ten.', 'I like playing with my friends.'])
+    .map((s) => s.replace(/\bBilge\b/g, name))
+    .filter((s) => !own.includes(s))
+    .sort(() => Math.random() - 0.5);
+  return [...own, ...fallback].slice(0, Math.max(2, Math.min(3, own.length)));
 }

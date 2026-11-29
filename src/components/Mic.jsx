@@ -4,7 +4,7 @@ import { transcribe } from '../lib/api.js';
 import Icon from './Icon.jsx';
 
 // Tap to talk, tap again to stop. Calls onText(text, {seconds, languages}) or onUnavailable().
-export default function Mic({ onText, onUnavailable, disabled, prompt, maxSeconds = 30, label = 'Tap and talk' }) {
+export default function Mic({ onText, onUnavailable, disabled, prompt, maxSeconds = 30, label = 'Tap and talk', small = false }) {
   const [state, setState] = useState('idle'); // idle | rec | busy | error
   const [secs, setSecs] = useState(0);
   const rec = useRef(null);
@@ -60,14 +60,14 @@ export default function Mic({ onText, onUnavailable, disabled, prompt, maxSecond
   const click = () => (state === 'rec' ? stop() : state === 'idle' || state === 'error' ? start() : null);
 
   return (
-    <div className="mic-wrap">
+    <div className={`mic-wrap ${small ? 'small' : ''}`}>
       <button
-        className={`mic mic-${state}`}
+        className={`mic mic-${state} ${small ? 'mic-small' : ''}`}
         onClick={click}
         disabled={disabled || state === 'busy'}
         aria-label={state === 'rec' ? 'Stop' : 'Talk'}
       >
-        {state === 'rec' ? <Icon name="stop" size={40} /> : state === 'busy' ? <span className="mic-spin" /> : <Icon name="mic" size={42} stroke={2.2} />}
+        {state === 'rec' ? <Icon name="stop" size={small ? 24 : 40} /> : state === 'busy' ? <span className="mic-spin" /> : <Icon name="mic" size={small ? 26 : 42} stroke={2.2} />}
       </button>
       <div className="mic-label">
         {state === 'rec' ? `Listening… ${secs}s · Bitince dokun` : state === 'busy' ? 'One moment…' : state === 'error' ? 'Try again' : label}
