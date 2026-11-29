@@ -16,6 +16,19 @@ packs imported from the parent panel are stored on the device and override built
     "grammar": ["be: I am / you are / it is", "like / don't like"],
     "phonics": ["short a", "short e", "short i"]
   },
+  "focus": {                       // v2 (from week 5): the week's grammar focus
+    "title": "is ve zaman sözcükleri: at / on / in",   // Turkish, shown on cards
+    "errorTypes": ["be_missing", "preposition"],         // analysis error types that trigger Super sentence cards
+    "ruleTr": "Turkish explanation, 1-3 short sentences, compared with Turkish",
+    "examples": [ { "tr": "Adım Bilge.", "wrong": "My name Bilge.", "right": "My name is Bilge." } ],
+    "practice": [                  // grammar card (phase 2): choose | fix | build
+      { "type": "choose", "q": "It starts ___ twelve.", "options": ["at", "on", "in"], "answer": 0 },
+      { "type": "fix", "wrong": "My favourite sport volleyball.", "right": "My favourite sport is volleyball." },
+      { "type": "build", "words": ["I", "like", "playing"], "right": "I like playing." }
+    ],
+    "oopsies": [ { "wrong": "My name Emma.", "right": "My name is Emma." } ]   // Emma's oopsies (phase 2)
+  },
+  "fixIt": ["My name is Bilge.", "It starts at twelve o'clock."],   // v2: Fix it! sentences when a talk had no Super sentence
   "vocab": [                       // 20-30 items; Word Lab + model's target words
     { "word": "cat", "emoji": "🐱", "tr": "kedi", "phonics": "short a" }
   ],
@@ -48,7 +61,9 @@ packs imported from the parent panel are stored on the device and override built
     "title": "My home",
     "prompt": "Draw your home and the people and animals who live there.",
     "promptTr": "...",
-    "pages": [ { "prompt": "Who lives in your home?", "promptTr": "...", "starters": ["This is my ..."] } ]
+    "commonTiles": ["I", "It", "is", "a", "the", "at", "on", "in", "and", "my", "."],   // v2: tiles on every page
+    "pages": [ { "prompt": "Who lives in your home?", "promptTr": "...", "starters": ["This is my ..."],
+                 "tiles": ["This is", "my", "mum", "dad", "cat", "lives", "house"] } ]           // v2: word tiles for this page
   },
   "explorer": [                    // 2 cards per week; non-fiction, animals/nature/science
     {
