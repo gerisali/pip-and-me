@@ -10,7 +10,11 @@ const DAY = 86400000;
 const round = (x, d = 2) => Math.round(x * 10 ** d) / 10 ** d;
 
 export async function aggregate(sinceTs) {
-  const ev = (await events.since(sinceTs)).map(cleanEvent);
+  const raw = (await events.since(sinceTs)).map(cleanEvent);
+  // a story page is re-sent as it grows: keep only its latest version (else its slips are counted again and again)
+  const latestPage = new Map();
+  for (const e of raw) if (e.type === 'story_page') latestPage.set(`${e.week}|${e.pageIndex}`, e.id);
+  const ev = raw.filter((e) => e.type !== 'story_page' || latestPage.get(`${e.week}|${e.pageIndex}`) === e.id);
   const by = (t) => ev.filter((e) => e.type === t);
 
   const talk = by('talk_turn');
@@ -95,6 +99,14 @@ export async function aggregate(sinceTs) {
       },
       errors: Object.entries(errorCounts).sort((a, b) => b[1] - a[1]).map(([type, count]) => ({ type, count, examples: errorExamples[type] })),
       targetChunksProduced: chunkUse,
+      feedback: {
+        superSentences: by('super_sentence').length,
+        superRepeated: by('super_repeat').filter((e) => e.ok).length,
+        superExamples: by('super_sentence').slice(-6).map((e) => ({ said: e.said, better: e.better, type: e.errorType })),
+        fixItDone: by('fixit').filter((e) => e.ok).length,
+        fixItTotal: by('fixit').length,
+        wordUnclear: by('word_unclear').length,
+      },
       turkishGaps: turkishGaps.slice(0, 30),
       flags: by('flag').map((f) => ({ ts: new Date(f.ts).toISOString(), ...f.flag, text: f.text })),
     },
