@@ -97,6 +97,26 @@ const analysisSchema = {
   required: ['errors', 'used_turkish', 'turkish_words', 'target_chunks_used', 'target_words_used', 'word_count', 'mission_progress', 'flag'],
 };
 
+// v2: a visible "Super sentence" card under her bubble (Pip does not say it).
+const superSchema = {
+  type: ['object', 'null'],
+  description: 'Super sentence card for her newest message, or null (see SUPER SENTENCE rules).',
+  properties: {
+    said: { type: 'string', description: 'Her words exactly as she said them (the sentence with the slip).' },
+    better: { type: 'string', description: 'Her same sentence made correct with as few changes as possible; keep her words and idea. Max 12 words.' },
+    tip_tr: { type: 'string', description: 'One short friendly Turkish hint, max 10 words, e.g. "Saatten önce at gelir."' },
+    type: { type: 'string', enum: ERROR_TYPES },
+  },
+  required: ['said', 'better', 'tip_tr', 'type'],
+};
+
+function superBlock(ctx) {
+  const types = (ctx.focus?.errorTypes || []).join(', ');
+  if (!ctx.superAllowed || !types) return 'SUPER SENTENCE: set super_sentence to null this turn.';
+  return `SUPER SENTENCE (a card she sees under her own bubble; you do not say it): this week's focus is ${ctx.focus.title || types} (error types: ${types}).
+If her newest message has a slip of one of these types, set super_sentence: her own sentence made correct with the fewest changes (e.g. "My sleep time ten." → "I go to sleep at ten."; "My name Bilge." → "My name is Bilge."). Never for a mishearing, a one-word answer, Turkish words, "I am" vs "I'm", or colour/color. Otherwise null. Keep your spoken reply natural; still recast as usual.`;
+}
+
 const EMOTIONS = ['happy', 'curious', 'surprised', 'thinking', 'laughing', 'calm'];
 
 export function buildRequest(mode, ctx) {
@@ -112,6 +132,7 @@ Guide the chat toward the mission, but follow her interests if she starts a topi
 If the session is near the end (turn ${ctx.turn || 0} of about ${ctx.maxTurns || 16}), wrap up warmly and say goodbye with one sentence about what she taught you today.
 Speech recognition often mishears her short words (e.g. "sun" becomes "mum"). If her message does not fit the conversation, guess what she most likely meant and check it warmly ("Did you say sun? The sun is yellow!"). Never build the chat on a mishearing and never treat it as her mistake (no error in the analysis).
 If she says she did not understand (in English or Turkish), say it again more simply and slowly, then model: "You can say: Sorry, I don't understand."
+${superBlock(ctx)}
 ANALYSIS RULES: analyse ONLY her newest message; never repeat slips from earlier turns. "I am" and "I'm", "it is" and "it's" are both correct: never mark a full form as an error. Never report spelling here (the text is a machine transcript; color/favorite come from the transcriber). One-word answers to a question ("Brown.", "No.") are fine, not errors. used_turkish/turkish_words: only Turkish that is in her newest message.`);
     tool = {
       name: 'pip_turn',
@@ -122,8 +143,9 @@ ANALYSIS RULES: analyse ONLY her newest message; never repeat slips from earlier
           reply: { type: 'string', description: "What Pip says. Short, spoken English. No emojis, no stage directions." },
           emotion: { type: 'string', enum: EMOTIONS },
           analysis: analysisSchema,
+          super_sentence: superSchema,
         },
-        required: ['reply', 'emotion', 'analysis'],
+        required: ['reply', 'emotion', 'analysis', 'super_sentence'],
       },
     };
   } else if (mode === 'mailbox') {
@@ -152,7 +174,8 @@ In the analysis, include spelling slips (type "spelling") and capital/punctuatio
     const s = ctx.storyPage || {};
     sys.push(`MODE: story studio. She is making an illustrated book: "${ctx.storyTitle || ''}". This page's prompt: "${s.prompt || ''}".
 She wrote (or said) the text for her page. Respond as an excited co-author: 1 sentence reacting to her idea + 1 question that helps her add ONE more detail (colour, size, feeling, what happens next).
-Also give "page_text": her text with ONLY the necessary corrections (keep her words, her ideas, her style; fix grammar and spelling; do not add new sentences). If her text is already fine, return it unchanged.`);
+Also give "page_text": her text with ONLY the necessary corrections (keep her words, her ideas, her style; fix grammar and spelling; do not add new sentences). If her text is already fine, return it unchanged.
+Also give "tip_tr": if you changed something, ONE short, friendly Turkish hint (max 12 words) about the most useful change, e.g. "Saatten önce 'at' gelir: at ten." Otherwise an empty string.`);
     tool = {
       name: 'pip_story',
       description: 'Co-author response, minimally corrected page text, hidden analysis.',
@@ -162,9 +185,10 @@ Also give "page_text": her text with ONLY the necessary corrections (keep her wo
           reply: { type: 'string' },
           emotion: { type: 'string', enum: EMOTIONS },
           page_text: { type: 'string' },
+          tip_tr: { type: 'string', description: 'One short Turkish hint about the main correction, or empty.' },
           analysis: analysisSchema,
         },
-        required: ['reply', 'emotion', 'page_text', 'analysis'],
+        required: ['reply', 'emotion', 'page_text', 'tip_tr', 'analysis'],
       },
     };
   } else {
