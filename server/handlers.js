@@ -4,7 +4,7 @@ import { config, isMock } from './config.js';
 import { buildRequest } from './prompts.js';
 import { mockChat } from './mock.js';
 import { cloudEnabled, redis, pipeline, K } from './store.js';
-import { cleanAnalysis } from '../src/lib/cleanAnalysis.js';
+import { cleanAnalysis, cleanSuper } from '../src/lib/cleanAnalysis.js';
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json' } });
@@ -130,6 +130,7 @@ export async function chat(req) {
   if (outMod.flagged) return json({ ...SAFE_REDIRECT, analysis: out.analysis, moderated: true });
 
   out.analysis = cleanAnalysis(out.analysis, lastChild, mode);
+  if (mode === 'talk') out.super_sentence = ctx.superAllowed ? cleanSuper(out.super_sentence, lastChild) : null;
   return json({ ...out, usage: d.usage });
 }
 
