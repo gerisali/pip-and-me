@@ -1,0 +1,221 @@
+{
+  "id": "week-05",
+  "week": 5,
+  "level": "movers",
+  "title": "Super Saturday",
+  "titleTr": "Süper Cumartesi",
+  "theme": "Weekends, sports and games, parties; times and days",
+  "goals": {
+    "canDo": [
+      "Say what I do at the weekend and when",
+      "Say when something starts: It starts at twelve o'clock",
+      "Talk about sports I can and can't play",
+      "Say what I like doing: I like playing ...",
+      "Ask a friend: What do you do at the weekend?"
+    ],
+    "grammar": ["is in every sentence: My name is ... / It is ...", "at + time, on + day, in the morning", "like + -ing", "can / can't"],
+    "phonics": ["sh (ş)", "ch (ç)", "igh"]
+  },
+  "focus": {
+    "title": "is ve zaman sözcükleri: at / on / in",
+    "errorTypes": ["be_missing", "preposition", "verb_form"],
+    "ruleTr": "İngilizce cümlede mutlaka bir fiil olur: Türkçede \"Adım Bilge\" deriz ama İngilizcede \"My name IS Bilge\" deriz. Saatten önce AT, günden önce ON, sabah/öğleden sonra/akşamdan önce IN gelir.",
+    "examples": [
+      { "tr": "Adım Bilge.", "wrong": "My name Bilge.", "right": "My name is Bilge." },
+      { "tr": "Voleybol on ikide başlıyor.", "wrong": "It starts twelve.", "right": "It starts at twelve." },
+      { "tr": "Saat onda yatarım.", "wrong": "My sleep time ten.", "right": "I go to sleep at ten." },
+      { "tr": "Cumartesi parka giderim.", "wrong": "I go to park Saturday.", "right": "On Saturday I go to the park." }
+    ],
+    "practice": [
+      { "type": "choose", "q": "My volleyball class starts ___ twelve.", "options": ["at", "on", "in"], "answer": 0 },
+      { "type": "choose", "q": "I go to the park ___ Saturday.", "options": ["in", "on", "at"], "answer": 1 },
+      { "type": "choose", "q": "I have breakfast ___ the morning.", "options": ["at", "on", "in"], "answer": 2 },
+      { "type": "fix", "wrong": "My favourite sport volleyball.", "right": "My favourite sport is volleyball." },
+      { "type": "build", "words": ["I", "like", "playing", "with", "my", "friends"], "right": "I like playing with my friends." }
+    ],
+    "oopsies": [
+      { "wrong": "My name Emma.", "right": "My name is Emma." },
+      { "wrong": "My party starts five o'clock.", "right": "My party starts at five o'clock." },
+      { "wrong": "I like play tennis.", "right": "I like playing tennis." },
+      { "wrong": "I go to the park in Sunday.", "right": "I go to the park on Sunday." }
+    ]
+  },
+  "fixIt": [
+    "My name is Bilge.",
+    "It starts at twelve o'clock.",
+    "I go to sleep at ten.",
+    "I like playing with my friends.",
+    "On Saturday I go to the park.",
+    "I have a birthday party."
+  ],
+  "vocab": [
+    { "word": "weekend", "emoji": "🗓️", "tr": "hafta sonu", "phonics": "ee" },
+    { "word": "volleyball", "emoji": "🏐", "tr": "voleybol", "phonics": "short o" },
+    { "word": "football", "emoji": "⚽", "tr": "futbol", "phonics": "oo" },
+    { "word": "basketball", "emoji": "🏀", "tr": "basketbol", "phonics": "short a" },
+    { "word": "tennis", "emoji": "🎾", "tr": "tenis", "phonics": "short e" },
+    { "word": "ball", "emoji": "🔴", "tr": "top", "phonics": "all" },
+    { "word": "team", "emoji": "👫", "tr": "takım", "phonics": "ea" },
+    { "word": "kick", "emoji": "🦵", "tr": "tekmelemek", "phonics": "ck" },
+    { "word": "throw", "emoji": "🤾", "tr": "atmak, fırlatmak", "phonics": "th" },
+    { "word": "catch", "emoji": "🧤", "tr": "yakalamak", "phonics": "ch" },
+    { "word": "bike", "emoji": "🚲", "tr": "bisiklet", "phonics": "i_e" },
+    { "word": "ride", "emoji": "🛴", "tr": "binmek, sürmek", "phonics": "i_e" },
+    { "word": "skate", "emoji": "⛸️", "tr": "paten kaymak", "phonics": "a_e" },
+    { "word": "playground", "emoji": "🛝", "tr": "oyun parkı", "phonics": "ou" },
+    { "word": "game", "emoji": "🎲", "tr": "oyun", "phonics": "a_e" },
+    { "word": "film", "emoji": "🎬", "tr": "film", "phonics": "short i" },
+    { "word": "cinema", "emoji": "🍿", "tr": "sinema", "phonics": "c = s" },
+    { "word": "party", "emoji": "🎉", "tr": "parti", "phonics": "ar" },
+    { "word": "birthday", "emoji": "🎂", "tr": "doğum günü", "phonics": "ir" },
+    { "word": "cake", "emoji": "🍰", "tr": "pasta", "phonics": "a_e" },
+    { "word": "shop", "emoji": "🏪", "tr": "dükkân", "phonics": "sh" },
+    { "word": "shoes", "emoji": "👟", "tr": "ayakkabı", "phonics": "sh" },
+    { "word": "dish", "emoji": "🍽️", "tr": "tabak, yemek", "phonics": "sh" },
+    { "word": "fish", "emoji": "🐟", "tr": "balık", "phonics": "sh" },
+    { "word": "night", "emoji": "🌙", "tr": "gece", "phonics": "igh" },
+    { "word": "sometimes", "emoji": "⏳", "tr": "bazen", "phonics": "o_e" },
+    { "word": "Saturday", "emoji": "📅", "tr": "cumartesi", "phonics": "ur" },
+    { "word": "friend", "emoji": "🧑‍🤝‍🧑", "tr": "arkadaş", "phonics": "ie" }
+  ],
+  "chunks": [
+    { "text": "On Saturdays I ...", "tr": "Cumartesi günleri ...", "example": "On Saturdays I play volleyball." },
+    { "text": "It starts at ...", "tr": "... de/da başlıyor.", "example": "My volleyball class starts at twelve o'clock." },
+    { "text": "I like playing ...", "tr": "... oynamayı severim.", "example": "I like playing with my friends." },
+    { "text": "What do you do at the weekend?", "tr": "Hafta sonu ne yaparsın?", "example": "What do you do at the weekend, Emma?" },
+    { "text": "I can ... but I can't ...", "tr": "... yapabilirim ama ... yapamam.", "example": "I can catch the ball but I can't kick it far." }
+  ],
+  "talkMissions": [
+    {
+      "id": "w5-t1",
+      "title": "My Saturday",
+      "titleTr": "Benim cumartesim",
+      "goal": "The child tells Pip about her Saturday from morning to night, with times and days (at twelve o'clock, on Saturday, in the morning). She has a volleyball class on Saturdays and plays with friends in the park. Pip shares a silly Zoot weekend too and asks 'What time does it start?'.",
+      "opener": "On Zoot we have three Saturdays every week! What do you do on Saturdays? Tell me about your morning.",
+      "targets": ["On Saturdays I ...", "It starts at ...", "What do you do at the weekend?"],
+      "hints": ["On Saturdays I play volleyball.", "It starts at twelve o'clock.", "In the afternoon I go to the park.", "What do you do at the weekend, Pip?"]
+    },
+    {
+      "id": "w5-t2",
+      "title": "Sports day",
+      "titleTr": "Spor günü",
+      "goal": "Sports and games: what the child can and can't do, what she likes playing and with whom. Pip wants to learn volleyball but foxes can't catch with paws; the child teaches him (throw, catch, hit, team). Elicit 'I like playing ...' and 'I can ... but I can't ...'.",
+      "opener": "I want to play volleyball, but I'm a fox! I can run fast but I can't catch the ball. Can you teach me? What can you do in volleyball?",
+      "targets": ["I like playing ...", "I can ... but I can't ...", "It starts at ..."],
+      "hints": ["I can hit the ball.", "I like playing with my team.", "I can catch the ball but I can't kick it far.", "You can try, Pip!"]
+    },
+    {
+      "id": "w5-t3",
+      "title": "Party planner",
+      "titleTr": "Parti planlayıcı",
+      "goal": "The child helps Pip plan a party for Pip's little sister on Zoot: what day, what time it starts, the cake, games, music, a film. Practise 'It starts at ...', 'on Saturday', 'We can ...', 'I like playing ...'. Do not ask for the child's own birth date.",
+      "opener": "My little sister Mimi has a birthday soon! Can you help me plan her party? What day is good for a party?",
+      "targets": ["It starts at ...", "On Saturdays I ...", "I like playing ..."],
+      "hints": ["On Saturday!", "It starts at four o'clock.", "We can play games.", "I like chocolate cake."]
+    }
+  ],
+  "letters": [
+    {
+      "id": "w5-l1",
+      "subject": "My first volleyball game!",
+      "body": "Dear friend,\nOn Saturday I played volleyball in the park with three children. It started at ten o'clock. I can run very fast, but I can't catch the ball with my paws! The ball hit my nose. Boing! Everybody laughed, and I laughed too. Then a girl showed me how to hit the ball. Now I like playing volleyball! What do you do on Saturdays? What time does it start?\nPip 🦊",
+      "replyPrompt": "Tell Pip about your Saturday. What do you do? What time does it start?",
+      "replyPromptTr": "Pip'e cumartesi gününü anlat. Ne yaparsın? Saat kaçta başlıyor?",
+      "starters": ["Dear Pip,", "On Saturdays I", "It starts at", "I like playing"],
+      "questions": [
+        { "q": "Where did Pip play volleyball?", "options": ["In the park", "At school", "On Zoot"], "answer": 0 },
+        { "q": "What time did the game start?", "options": ["At twelve o'clock", "At ten o'clock", "At four o'clock"], "answer": 1 },
+        { "q": "What can't Pip do?", "options": ["Run fast", "Laugh", "Catch the ball"], "answer": 2 }
+      ]
+    },
+    {
+      "id": "w5-l2",
+      "subject": "Popcorn and a film",
+      "body": "Dear friend,\nOn Sunday I went to the cinema for the first time! The room was dark and the screen was very big. I ate popcorn. It was salty and yummy. The film was about a family of animals in the snow. It was funny, but sometimes I was scared. On Zoot we don't have films. We watch the stars at night. What is your favourite film? When do you watch films?\nPip 🦊",
+      "replyPrompt": "Tell Pip about your favourite film. When do you watch films and who with?",
+      "replyPromptTr": "Pip'e en sevdiğin filmi anlat. Filmleri ne zaman ve kiminle izlersin?",
+      "starters": ["Dear Pip,", "My favourite film is", "I watch films on", "I watch them with"],
+      "questions": [
+        { "q": "Where did Pip go on Sunday?", "options": ["To the shop", "To the cinema", "To the playground"], "answer": 1 },
+        { "q": "What did Pip eat?", "options": ["Popcorn", "Cake", "Fish"], "answer": 0 },
+        { "q": "What do they do on Zoot at night?", "options": ["Watch films", "Play football", "Watch the stars"], "answer": 2 }
+      ]
+    },
+    {
+      "id": "w5-l3",
+      "subject": "A party on Zoot",
+      "body": "Dear friend,\nThank you for your help! Mimi's party is on Saturday. It starts at four o'clock. We have a big purple cake with six candles. We can play games and dance. On Zoot we sing a birthday song with our ears! Funny, right? What do you do at a birthday party? What is your favourite party game?\nPip 🦊",
+      "replyPrompt": "Tell Pip what you do at a birthday party and your favourite party game.",
+      "replyPromptTr": "Pip'e doğum günü partilerinde neler yaptığını ve en sevdiğin parti oyununu yaz.",
+      "starters": ["Dear Pip,", "At a party I", "We eat", "My favourite party game is"],
+      "questions": [
+        { "q": "When is Mimi's party?", "options": ["On Saturday", "On Monday", "On Sunday"], "answer": 0 },
+        { "q": "What colour is the cake?", "options": ["Pink", "Purple", "Yellow"], "answer": 1 },
+        { "q": "How do they sing on Zoot?", "options": ["With their ears", "With their tails", "With their feet"], "answer": 0 }
+      ]
+    }
+  ],
+  "story": {
+    "title": "My super Saturday",
+    "prompt": "Make a 4-page book about your best Saturday. Draw a picture for every page.",
+    "promptTr": "En güzel cumartesin hakkında 4 sayfalık bir kitap yap. Her sayfaya bir resim çiz.",
+    "commonTiles": ["I", "It", "is", "a", "the", "at", "on", "in", "and", "my", "."],
+    "pages": [
+      {
+        "prompt": "Page 1: What do you do on Saturday morning?",
+        "promptTr": "Sayfa 1: Cumartesi sabahı ne yaparsın?",
+        "starters": ["On Saturday morning I ...", "I get up at ..."],
+        "tiles": ["On Saturday morning", "get up", "eight", "nine", "o'clock", "have", "breakfast", "eat", "pancakes", "eggs", "with", "family"]
+      },
+      {
+        "prompt": "Page 2: What sport do you play? When does it start?",
+        "promptTr": "Sayfa 2: Hangi sporu yaparsın? Saat kaçta başlıyor?",
+        "starters": ["I play ...", "It starts at ..."],
+        "tiles": ["play", "volleyball", "football", "with", "friends", "team", "starts", "twelve", "o'clock", "fun", "can", "can't", "hit", "catch", "ball"]
+      },
+      {
+        "prompt": "Page 3: Where do you go in the afternoon?",
+        "promptTr": "Sayfa 3: Öğleden sonra nereye gidersin?",
+        "starters": ["In the afternoon I ...", "I like playing ..."],
+        "tiles": ["afternoon", "go", "to", "park", "cinema", "shop", "ride", "bike", "like", "playing", "games", "with", "friends"]
+      },
+      {
+        "prompt": "Page 4: What do you do at night?",
+        "promptTr": "Sayfa 4: Akşam ne yaparsın?",
+        "starters": ["At night I ...", "I go to sleep at ..."],
+        "tiles": ["night", "watch", "film", "read", "book", "go to sleep", "ten", "o'clock", "happy", "tired", "am"]
+      }
+    ]
+  },
+  "explorer": [
+    {
+      "id": "w5-e1",
+      "title": "Why do balls bounce?",
+      "emoji": "🏐",
+      "text": "A ball is full of air. When it hits the floor, it gets flat for a very short time. Then the air pushes back, and the ball jumps up again! A ball with more air bounces higher. A flat ball can't bounce. A volleyball is very light, so you can hit it high in the air.",
+      "facts": ["A ball is full of air.", "A ball with more air bounces higher.", "A volleyball is very light."],
+      "questions": [
+        { "q": "What is inside a ball?", "options": ["Water", "Air", "Sand"], "answer": 1 },
+        { "q": "Which ball bounces higher?", "options": ["A ball with more air", "A flat ball", "A wet ball"], "answer": 0 },
+        { "q": "Why can you hit a volleyball high?", "options": ["It is very heavy", "It is very light", "It is very small"], "answer": 1 }
+      ]
+    },
+    {
+      "id": "w5-e2",
+      "title": "Animal sports stars",
+      "emoji": "🐆",
+      "text": "Animals are great at sports! The cheetah is the fastest runner. It can run faster than a car in the town. The kangaroo is a super jumper. It jumps with its strong back legs and uses its tail. Dolphins love jumping out of the water. They can jump very high. Which animal is your favourite sports star?",
+      "facts": ["The cheetah is the fastest runner.", "Kangaroos jump with their strong back legs.", "Dolphins can jump out of the water."],
+      "questions": [
+        { "q": "Which animal is the fastest runner?", "options": ["The kangaroo", "The dolphin", "The cheetah"], "answer": 2 },
+        { "q": "What does the kangaroo use to jump?", "options": ["Its back legs", "Its ears", "Its nose"], "answer": 0 },
+        { "q": "Where do dolphins jump?", "options": ["In trees", "Out of the water", "On the sand"], "answer": 1 }
+      ]
+    }
+  ],
+  "phonics": [
+    { "pattern": "sh (like Turkish ş)", "grapheme": "sh", "sound": "/ʃ/", "words": ["shop", "ship", "shoes", "fish", "dish", "wash", "sheep"], "distractors": ["chips", "sun", "sock", "bus"] },
+    { "pattern": "ch (like Turkish ç)", "grapheme": "ch", "sound": "/tʃ/", "words": ["chips", "chicken", "cheese", "lunch", "catch", "beach", "watch"], "distractors": ["shop", "fish", "cat", "hat"] },
+    { "pattern": "igh", "grapheme": "igh", "sound": "/aɪ/", "words": ["night", "light", "right", "high", "bright"], "distractors": ["hit", "big", "rain", "sit"] }
+  ]
+}
