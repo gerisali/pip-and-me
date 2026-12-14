@@ -153,7 +153,7 @@ function Conversation({ mission }) {
     <div className="screen talk">
       <TopBar
         title={mission.title}
-        onBack={() => go('home')}
+        onBack={() => (childTurns >= 3 && !busy ? finish() : go('home'))}
         module="talk"
         right={<button className="btn ghost small" onClick={() => finish()}><Icon name="wave" size={18} /> Bye</button>}
       />
