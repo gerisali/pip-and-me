@@ -12,6 +12,7 @@ import Mailbox from './screens/Mailbox.jsx';
 import Story from './screens/Story.jsx';
 import Explorer from './screens/Explorer.jsx';
 import WordLab from './screens/WordLab.jsx';
+import Grammar from './screens/Grammar.jsx';
 import Parent from './screens/Parent.jsx';
 import Pip from './character/Pip.jsx';
 import Icon from './components/Icon.jsx';
@@ -93,7 +94,7 @@ export default function App() {
 
   const value = { ...state, go, refresh, reload };
   const { key: screenKey, ...screenProps } = screen;
-  const S = { home: Home, talk: Talk, mailbox: Mailbox, story: Story, explorer: Explorer, wordlab: WordLab, parent: Parent }[screen.name] || Home;
+  const S = { home: Home, talk: Talk, mailbox: Mailbox, story: Story, explorer: Explorer, wordlab: WordLab, grammar: Grammar, parent: Parent }[screen.name] || Home;
 
   return (
     <Ctx.Provider value={value}>

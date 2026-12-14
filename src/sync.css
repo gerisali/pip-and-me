@@ -69,3 +69,22 @@
 .diff-line .ins { background: #c9f2d8; color: #0f6b3a; font-weight: 800; border-radius: 6px; padding: 0 3px; }
 .diff-label { font-size: 0.8rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
 .read-target { font-size: 1.2rem; font-weight: 700; background: #f2efff; border-radius: 12px; padding: 8px 12px; margin: 6px 0; }
+
+/* v2 phase 2: Emma's Oopsies (grammar) */
+.grammar-stage { display: flex; justify-content: center; margin: 4px 0; }
+.grammar-card { width: 100%; max-width: 640px; margin: 0 auto; text-align: left; display: flex; flex-direction: column; gap: 10px; }
+.grammar-card h3 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0; }
+.rule-examples { display: flex; flex-direction: column; gap: 8px; }
+.rule-example { font: inherit; text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 14px; border: 2px solid var(--line); background: #fff; cursor: pointer; }
+.wrong-line { color: #b0a8c8; text-decoration: line-through; text-decoration-color: #ff8a8a; }
+.right-line { color: #1f9d55; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.big-sentence { font-size: 1.35rem; font-weight: 700; line-height: 1.5; margin: 4px 0; }
+.oops-line { color: #c2410c; background: #fff4ec; border-radius: 14px; padding: 8px 12px; }
+.gap { display: inline-block; min-width: 3ch; padding: 0 6px; margin: 0 4px; border-bottom: 3px solid var(--primary); color: var(--primary); text-align: center; }
+.gap.filled { color: #1f9d55; border-color: #1f9d55; }
+.tile.right, .pick.right { background: #e6f8ee; border-color: #1f9d55; color: #146c3b; }
+.tile.missed, .pick.missed { opacity: 0.5; }
+.pick-list { display: flex; flex-direction: column; gap: 8px; }
+.pick { font: inherit; font-size: 1.15rem; font-weight: 600; text-align: left; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--line); background: #fff; cursor: pointer; box-shadow: 0 3px 0 var(--line); }
+.oopsie .fixit { box-shadow: none; padding: 0; border: 0; }
+.m-grammar { background: linear-gradient(135deg, #ff7eb3, #ff5c8a); }

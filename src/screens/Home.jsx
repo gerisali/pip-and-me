@@ -13,6 +13,7 @@ export const MODULES = {
   story: { icon: 'story', title: 'Story Studio', tr: 'Hikâye kitabım', color: 'm-story' },
   explorer: { icon: 'explorer', title: 'Explorer', tr: 'Keşif', color: 'm-explorer' },
   wordlab: { icon: 'wordlab', title: 'Word Lab', tr: 'Kelime oyunları', color: 'm-wordlab' },
+  grammar: { icon: 'bulb', title: 'Oopsies', tr: 'Hataları düzelt', color: 'm-grammar' },
   phonics: { icon: 'phonics', title: 'Sounds', tr: 'Ses avı', color: 'm-phonics' },
 };
 
