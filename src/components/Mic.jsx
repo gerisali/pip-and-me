@@ -54,6 +54,7 @@ export default function Mic({ onText, onUnavailable, disabled, prompt, maxSecond
     } catch {
       setState('error');
       setTimeout(() => setState('idle'), 1500);
+      onText('', { seconds: out.seconds, error: true });
     }
   }
 

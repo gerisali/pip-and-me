@@ -53,6 +53,15 @@ export async function wordResult(word, correct, game, session) {
   await events.add({ type: 'word_result', word: w, correct, game, box: rec.box, session });
 }
 
+// Speech recognition could not hear this word (twice in one try). After 2 such times the "say it" game skips it.
+export async function markUnclear(word) {
+  const L = await getLearner();
+  const rec = L.words[word.toLowerCase()];
+  if (!rec) return;
+  rec.unclear = (rec.unclear || 0) + 1;
+  await save();
+}
+
 // Words for today's Word Lab: due words (any week) first, lowest box first, then this week's new words.
 export async function dueWords(pack, n = 8) {
   const L = await getLearner();
