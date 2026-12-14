@@ -2,9 +2,10 @@
 //
 // Every lesson day (3 a week, ~25-30 min) covers all skills:
 //   1. Word Lab  (listening, spelling, saying words)       ~5 min
-//   2. Talk      (speaking: next mission of the week)      ~10 min
-//   3. Read & write, rotating: Mailbox → Explorer → Story  ~10 min
-//   4. Sounds    (phonics)                                  ~3 min
+//   2. Oopsies   (week's grammar focus; packs with focus)  ~4 min
+//   3. Talk      (speaking: next mission of the week)      ~8 min
+//   4. Read & write, rotating: Mailbox → Explorer → Story  ~10 min
+//   5. Sounds    (phonics)                                  ~3 min
 // An unfinished lesson carries over to the next day.
 //
 // The week moves on by itself when she is ready (see READY), or after MAX_LESSONS lessons at the latest.
@@ -14,24 +15,39 @@ import { loadPacks, sortedPacks, currentPack, setCurrentWeek } from './content.j
 import { patternIn } from './cleanAnalysis.js';
 
 export const ROTATION = ['mailbox', 'explorer', 'story'];
-export const STEP_MINUTES = { wordlab: 5, talk: 10, mailbox: 10, explorer: 10, story: 10, phonics: 3 };
+export const STEP_MINUTES = { wordlab: 5, grammar: 4, talk: 8, mailbox: 10, explorer: 10, story: 10, phonics: 3 };
 export const READY = { minLessons: 3, vocabShare: 0.6, missions: 2, patterns: 2 };
 export const MAX_LESSONS = 4;
 
 const todayStr = () => new Date().toLocaleDateString('sv'); // YYYY-MM-DD, local time
 
-function lessonFor(index) {
-  return { index, items: ['wordlab', 'talk', ROTATION[index % ROTATION.length], 'phonics'] };
+function lessonFor(index, grammar = false) {
+  return { index, items: ['wordlab', ...(grammar ? ['grammar'] : []), 'talk', ROTATION[index % ROTATION.length], 'phonics'] };
+}
+
+const dayOf = (ts) => new Date(ts).toLocaleDateString('sv');
+
+// A word counts as learned when she got it right on two different days (not twice in one sitting).
+export function rightDaysByWord(all) {
+  const days = {};
+  for (const e of all) {
+    if (e.type !== 'word_result' || !e.correct || !e.word || !e.ts) continue;
+    (days[e.word] = days[e.word] || new Set()).add(dayOf(e.ts));
+  }
+  return days;
 }
 
 // Current lesson: continue an unfinished one (even from an earlier day); a new one starts the day after a finished one.
 export async function todayLesson() {
   const st = await kv.get('lessonState', null);
   const index = await kv.get('lessonIndex', 0);
+  const grammar = !!(await currentPack())?.focus;
   if (st && (!st.completed || st.date === todayStr())) {
-    return { ...lessonFor(st.index), done: st.done || [], completed: !!st.completed };
+    // a lesson already finished keeps the steps it was finished with
+    const items = st.completed && st.items ? st.items : lessonFor(st.index, grammar).items;
+    return { index: st.index, items, done: st.done || [], completed: !!st.completed };
   }
-  return { ...lessonFor(index), done: [], completed: false };
+  return { ...lessonFor(index, grammar), done: [], completed: false };
 }
 
 // Called by every activity when she finishes it. Returns true when this finished today's lesson.
@@ -40,7 +56,7 @@ export async function markStep(item) {
   if (!lesson.items.includes(item) || lesson.completed) return lesson.completed;
   const done = Array.from(new Set([...lesson.done, item]));
   const completed = lesson.items.every((x) => done.includes(x));
-  await kv.set('lessonState', { index: lesson.index, date: todayStr(), done, completed });
+  await kv.set('lessonState', { index: lesson.index, date: todayStr(), done, completed, items: lesson.items });
   if (completed) {
     await kv.set('lessonIndex', lesson.index + 1);
     const pack = await currentPack();
@@ -65,7 +81,8 @@ export async function weekStatus(pack) {
   const all = await events.all();
   const lessons = all.filter((e) => e.type === 'lesson_complete' && e.week === pack.id).length;
   const vocab = (pack.vocab || []).map((v) => v.word.toLowerCase());
-  const known = vocab.filter((w) => (L.words[w]?.right || 0) > 0 && (L.words[w]?.box || 1) >= 2);
+  const rightDays = rightDaysByWord(all);
+  const known = vocab.filter((w) => (rightDays[w]?.size || 0) >= 2 && (L.words[w]?.box || 1) >= 2);
   const done = await kv.get('missionsDone', []);
   const missions = (pack.talkMissions || []).filter((m) => done.includes(m.id)).length;
   // a pattern counts if the model tagged it (even with slightly different wording) or her own words this week contain it

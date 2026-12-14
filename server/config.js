@@ -15,13 +15,16 @@ export const config = {
   // Speech-to-text. gpt-transcribe hears English AND Turkish, so switches to Turkish get logged.
   sttModel: env('STT_MODEL', 'gpt-transcribe'),
 
-  // Text-to-speech. 'openai' | 'browser'. gpt-4o-mini-tts shuts down 2027-01-06 — switch before then.
+  // Text-to-speech. 'openai' | 'browser'.
+  // The Speech API models (gpt-4o-mini-tts, tts-1) shut down 2027-01-06; gpt-realtime-2.1-mini
+  // runs over the Realtime API (server/realtimeTts.js). The old model is only a backup until then.
   ttsProvider: env('TTS_PROVIDER', 'openai'),
-  ttsModel: env('TTS_MODEL', 'gpt-4o-mini-tts'),
+  ttsModel: env('TTS_MODEL', 'gpt-realtime-2.1-mini'),
+  ttsFallbackModel: env('TTS_FALLBACK_MODEL', 'gpt-4o-mini-tts'),
   ttsVoice: env('TTS_VOICE', 'marin'),
   ttsInstructions: env(
     'TTS_INSTRUCTIONS',
-    'You are Pip, a friendly, curious young fox talking to a 9-year-old English learner. Speak warmly and clearly, a little slower than normal, with gentle enthusiasm. Pronounce every word clearly.'
+    'a friendly, curious young fox talking to a 9-year-old English learner; warm, clear, a little slower than normal, gently enthusiastic.'
   ),
 
   moderation: env('MODERATION', 'on') !== 'off',

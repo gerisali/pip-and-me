@@ -47,6 +47,19 @@ export async function transcribe(blob, prompt) {
   return d;
 }
 
+// Parent panel voice test: the audio plus which engine answered and how fast.
+export async function ttsTest(text, opts = {}) {
+  const t0 = performance.now();
+  const r = await post('tts', { text, ...opts });
+  const ms = Math.round(performance.now() - t0);
+  if (!r.ok) {
+    const d = await r.json().catch(() => ({}));
+    return { ok: false, ms, detail: d.detail || d.error || `HTTP ${r.status}` };
+  }
+  const blob = await r.blob();
+  return { ok: true, ms, engine: r.headers.get('x-tts-engine') || '?', blob };
+}
+
 export async function ttsBlob(text, opts = {}) {
   const r = await post('tts', { text, ...opts });
   if (!r.ok) return null;

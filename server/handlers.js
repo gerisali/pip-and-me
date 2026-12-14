@@ -5,6 +5,7 @@ import { buildRequest } from './prompts.js';
 import { mockChat } from './mock.js';
 import { cloudEnabled, redis, pipeline, K } from './store.js';
 import { cleanAnalysis, cleanSuper } from '../src/lib/cleanAnalysis.js';
+import { realtimeTts, realtimeVoice } from './realtimeTts.js';
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json' } });
@@ -47,6 +48,7 @@ export async function health(req) {
     mock: isMock(),
     stt: !!config.openaiKey,
     tts: config.ttsProvider === 'openai' && !!config.openaiKey ? 'openai' : 'browser',
+    ttsModel: config.ttsModel,
     chatModel: config.chatModel,
     cloud: cloudEnabled(),
   });
@@ -165,30 +167,64 @@ export async function transcribe(req) {
 }
 
 // ---------- /api/tts ----------
-// body: { text } → audio/mpeg
+// body: { text, voice?, persona? } → audio (wav from Realtime, mp3 from the old Speech API)
+// Realtime first; until the old Speech API shuts down (2027-01-06) it stays as a backup.
+// If both fail the client falls back to the device voice. x-tts-engine says which one answered.
+const SPEECH_API_END = Date.parse('2027-01-06T00:00:00Z');
+
 export async function tts(req) {
   if (!authorized(req)) return json({ error: 'unauthorized' }, 401);
   if (config.ttsProvider !== 'openai' || !config.openaiKey) return json({ error: 'use_browser_tts' }, 501);
   const { text, voice, persona } = await req.json();
   if (!text) return json({ error: 'no text' }, 400);
-  const VOICES = ['alloy', 'ash', 'ballad', 'coral', 'echo', 'fable', 'nova', 'onyx', 'sage', 'shimmer', 'verse', 'marin', 'cedar'];
-  const useVoice = VOICES.includes(voice) ? voice : config.ttsVoice;
-  const instructions = persona
-    ? `You are ${String(persona).slice(0, 200)}, talking to a 9-year-old English learner. Speak warmly and clearly, a little slower than normal, with gentle enthusiasm. Pronounce every word clearly.`
+  const input = String(text).slice(0, 1500);
+  const style = persona
+    ? `you are ${String(persona).slice(0, 200)}, talking to a 9-year-old English learner; warm, clear, a little slower than normal, gently enthusiastic.`
     : config.ttsInstructions;
-  const r = await fetch('https://api.openai.com/v1/audio/speech', {
-    method: 'POST',
-    headers: { authorization: `Bearer ${config.openaiKey}`, 'content-type': 'application/json' },
-    body: JSON.stringify({
-      model: config.ttsModel,
-      voice: useVoice,
-      input: String(text).slice(0, 1500),
-      instructions,
-      response_format: 'mp3',
-    }),
-  });
-  if (!r.ok) return json({ error: 'tts_error', status: r.status, detail: (await r.text()).slice(0, 300) }, 502);
-  return new Response(r.body, { status: 200, headers: { 'content-type': 'audio/mpeg', 'cache-control': 'private, max-age=86400' } });
+  const errors = [];
+
+  if (config.ttsModel.startsWith('gpt-realtime')) {
+    try {
+      const audio = await realtimeTts({
+        apiKey: config.openaiKey,
+        model: config.ttsModel,
+        text: input,
+        voice: realtimeVoice(voice, realtimeVoice(config.ttsVoice)),
+        style,
+      });
+      return new Response(audio, {
+        status: 200,
+        headers: { 'content-type': 'audio/wav', 'cache-control': 'private, max-age=86400', 'x-tts-engine': config.ttsModel },
+      });
+    } catch (e) {
+      errors.push(String(e?.message || e));
+    }
+  }
+
+  const speechModel = config.ttsModel.startsWith('gpt-realtime') ? config.ttsFallbackModel : config.ttsModel;
+  if (speechModel && Date.now() < SPEECH_API_END) {
+    const VOICES = ['alloy', 'ash', 'ballad', 'coral', 'echo', 'fable', 'nova', 'onyx', 'sage', 'shimmer', 'verse', 'marin', 'cedar'];
+    const r = await fetch('https://api.openai.com/v1/audio/speech', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${config.openaiKey}`, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        model: speechModel,
+        voice: VOICES.includes(voice) ? voice : config.ttsVoice,
+        input,
+        instructions: style,
+        response_format: 'mp3',
+      }),
+    });
+    if (r.ok) {
+      return new Response(r.body, {
+        status: 200,
+        headers: { 'content-type': 'audio/mpeg', 'cache-control': 'private, max-age=86400', 'x-tts-engine': speechModel },
+      });
+    }
+    errors.push(`speech ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  }
+  console.error('tts failed', errors);
+  return json({ error: 'tts_error', detail: errors.join(' | ').slice(0, 500) }, 502);
 }
 
 // ---------- /api/sync ----------
