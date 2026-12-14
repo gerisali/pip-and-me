@@ -5,7 +5,7 @@ import { TopBar } from './Home.jsx';
 import Pip from '../character/Pip.jsx';
 import Mic from '../components/Mic.jsx';
 import { speak, waitIdle, prefetch } from '../lib/audio.js';
-import { getLearner, dueWords, wordResult, addStars } from '../lib/learner.js';
+import { getLearner, dueWords, wordResult, addStars, markUnclear } from '../lib/learner.js';
 import { markPlanItem } from '../lib/content.js';
 import { events } from '../lib/db.js';
 import { useSession } from '../lib/session.js';
@@ -38,7 +38,9 @@ export default function WordLab({ mode = 'vocab' }) {
       const built =
         words.map((w, i) => {
           const item = lookup(w);
-          const game = i % 3 === 1 && /^[a-z]{3,7}$/.test(w) ? 'spell' : i % 3 === 2 && health.stt ? 'say' : 'listen';
+          // words speech recognition keeps mishearing are practised by listening instead of saying
+          const sayOk = health.stt && (L.words[w]?.unclear || 0) < 2;
+          const game = i % 3 === 1 && /^[a-z]{3,7}$/.test(w) ? 'spell' : i % 3 === 2 && sayOk ? 'say' : 'listen';
           const options = shuffle([item, ...shuffle(pool.filter((p) => p.word !== w && p.emoji !== item.emoji)).slice(0, 3)]);
           return { ...item, game, options };
         });
@@ -49,8 +51,11 @@ export default function WordLab({ mode = 'vocab' }) {
   }, [mode, pack, health.stt]);
 
   // correct === null: speech recognition could not hear her clearly twice → no penalty, the word just comes back later
-  async function answer(item, correct) {
-    if (correct === null) await events.add({ type: 'word_unclear', word: item.word, game: item.game, session });
+  async function answer(item, correct, heard) {
+    if (correct === null) {
+      await events.add({ type: 'word_unclear', word: item.word, game: item.game, heard: heard || '', session });
+      await markUnclear(item.word);
+    }
     else await wordResult(item.word, correct, item.game, session);
     if (correct) setScore((s) => s + 1);
     // move on only after the feedback voice has finished (and the child has seen the result)
@@ -106,10 +111,30 @@ function lev(a, b) {
     for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
   return d[a.length][b.length];
 }
+// Consonant skeleton: "triangle", "try angle", "trayangıl" → "trngl".
+function skeleton(s) {
+  return s
+    .toLowerCase()
+    .replace(/ı/g, 'i').replace(/ş/g, 'sh').replace(/ç/g, 'ch').replace(/ğ/g, 'g').replace(/[öü]/g, 'o')
+    .replace(/ph/g, 'f').replace(/ck|q|c(?=[aou])|k/g, 'k').replace(/c/g, 's').replace(/z/g, 's').replace(/w/g, 'v').replace(/d/g, 't')
+    .replace(/[^a-z]/g, '')
+    .replace(/[aeiouy]/g, '')
+    .replace(/(.)\1+/g, '$1');
+}
 export function saidWord(heard, word) {
   const w = word.toLowerCase();
-  const toks = heard.toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
-  return toks.some((t) => t === w || t === w + 's' || t === w + 'es' || (w.length >= 4 && lev(t, w) <= 1));
+  const toks = heard.toLowerCase().replace(/[^a-zçğıöşü' ]/g, ' ').split(/\s+/).filter(Boolean);
+  const near = (t) => t === w || t === w + 's' || t === w + 'es' || (w.length >= 4 && lev(t, w) <= (w.length >= 7 ? 2 : 1));
+  if (toks.some(near)) return true;
+  // the word split in two ("try angle") or heard with Turkish letters
+  for (let i = 0; i + 1 < toks.length; i++) if (near(toks[i] + toks[i + 1])) return true;
+  // sound skeleton only for long words: short ones (sheep/shop/ship) must stay different
+  const sk = skeleton(w);
+  if (w.length >= 7 && sk.length >= 4) {
+    const parts = [...toks, ...toks.slice(0, -1).map((t, i) => t + toks[i + 1])];
+    if (parts.some((t) => skeleton(t) === sk)) return true;
+  }
+  return false;
 }
 
 function Listen({ item, onDone }) {
@@ -175,8 +200,8 @@ function Say({ item, onDone }) {
       <p className="center-text">What is it? Say it! · Bu ne? Söyle!</p>
       {res === null && (
         <>
-          <Mic label="Say the word" prompt={`One English word: ${item.word}.`} onText={(t) => {
-            setHeard(t);
+          <Mic label="Say the word" prompt={`One English word: ${item.word}.`} onText={(t, meta) => {
+            setHeard(meta?.error ? '' : t);
             if (saidWord(t, item.word)) {
               setRes(true);
               speak(`Yes! ${item.word}!`, { rate: 0.85 });
@@ -190,9 +215,16 @@ function Say({ item, onDone }) {
             // second miss: model the word, no penalty
             setRes('unclear');
             speak(`Listen: ${item.word}. ${item.word}!`, { rate: 0.8 });
-            onDone(item, null);
+            onDone(item, null, t);
           }} />
-          <button className="btn ghost small" onClick={() => speak(item.word, { rate: 0.8 })}><Icon name="bulb" size={18} /> Help</button>
+          <div className="super-actions">
+            <button className="btn ghost small" onClick={() => speak(item.word, { rate: 0.8 })}><Icon name="bulb" size={18} /> Help</button>
+            {tries > 0 && (
+              <button className="btn ghost small" onClick={() => { setRes('unclear'); speak(`Listen: ${item.word}.`, { rate: 0.8 }); onDone(item, null, heard); }}>
+                Geç · Next ›
+              </button>
+            )}
+          </div>
         </>
       )}
       {heard && <p className="tiny muted center-text">I heard: “{heard}”</p>}
