@@ -11,6 +11,7 @@ import { cloudOn, syncNow, syncSoon, resetEverywhere, lastSync } from '../lib/sy
 import { weekStatus, READY, MAX_LESSONS } from '../lib/progress.js';
 import { setRole } from '../lib/db.js';
 import Icon from '../components/Icon.jsx';
+import { ttsTest } from '../lib/api.js';
 
 const DAY = 86400000;
 const ERR_TR = {
@@ -18,7 +19,7 @@ const ERR_TR = {
   word_order: 'Kelime sırası', preposition: 'Edat (in/on/at…)', pronoun: 'Zamir', question_form: 'Soru yapısı', negative_form: 'Olumsuz yapı',
   verb_form: 'Fiil biçimi', vocabulary_choice: 'Kelime seçimi', spelling: 'Yazım', capital_punctuation: 'Büyük harf/noktalama', other: 'Diğer',
 };
-const MOD_TR = { talk: 'Talk', mailbox: 'Mailbox', story: 'Story', explorer: 'Explorer', wordlab: 'Word Lab', phonics: 'Sounds' };
+const MOD_TR = { talk: 'Talk', mailbox: 'Mailbox', story: 'Story', explorer: 'Explorer', wordlab: 'Word Lab', grammar: 'Oopsies', phonics: 'Sounds' };
 const pct = (x) => (x === null || x === undefined ? '—' : `${Math.round(x * 100)}%`);
 
 export default function Parent() {
@@ -234,9 +235,9 @@ function WeekProgress() {
   return (
     <div className="card week-progress">
       <h3>Haftanın ilerlemesi — Hafta {pack?.week}</h3>
-      <p className="tiny muted">Her ders günü tüm becerileri içerir: Word Lab → Talk → okuma/yazma (Mektup, Keşif, Hikâye sırayla) → Sesler. Aşağıdakilerin hepsi tamamlanınca bir sonraki haftaya kendiliğinden geçilir; en geç {MAX_LESSONS}. dersten sonra geçilir (zayıf kelimeler tekrar sisteminde kalmaya devam eder).</p>
+      <p className="tiny muted">Her ders günü tüm becerileri içerir: Word Lab → Oopsies (haftanın gramer odakı) → Talk → okuma/yazma (Mektup, Keşif, Hikâye sırayla) → Sesler. Aşağıdakilerin hepsi tamamlanınca bir sonraki haftaya kendiliğinden geçilir; en geç {MAX_LESSONS}. dersten sonra geçilir (zayıf kelimeler tekrar sisteminde kalmaya devam eder).</p>
       {row(c.lessons.ok, `Tamamlanan ders: ${c.lessons.value} / en az ${c.lessons.target}`)}
-      {row(c.vocab.ok, `Doğru bildiği kelime: ${c.vocab.value} / ${c.vocab.total} (hedef ${c.vocab.target}, %${Math.round(READY.vocabShare * 100)})`)}
+      {row(c.vocab.ok, `İki farklı günde doğru bildiği kelime: ${c.vocab.value} / ${c.vocab.total} (hedef ${c.vocab.target}, %${Math.round(READY.vocabShare * 100)})`)}
       {row(c.missions.ok, `Tamamlanan konuşma görevi: ${c.missions.value} / ${c.missions.target}`)}
       {row(c.patterns.ok, `Kendiliğinden kullandığı kalıp: ${c.patterns.value} / ${c.patterns.target}`)}
       <p className="tiny">
@@ -307,6 +308,27 @@ function WeekTab() {
   );
 }
 
+function VoiceTest({ voice, persona }) {
+  const [res, setRes] = useState(null);
+  async function run() {
+    setRes({ busy: true });
+    const r = await ttsTest('Hello Bilge! The triangle is next to the sheep.', { voice, persona }).catch((e) => ({ ok: false, detail: String(e) }));
+    setRes(r);
+    if (r.ok) {
+      const a = new Audio(URL.createObjectURL(r.blob));
+      a.play().catch(() => {});
+    }
+  }
+  return (
+    <div className="tiny">
+      <button className="btn small" onClick={run} disabled={res?.busy}><Icon name="speaker" size={16} /> Ses testi</button>
+      {res && !res.busy && (res.ok
+        ? <span> ✓ {res.engine} · {(res.ms / 1000).toFixed(1)} sn</span>
+        : <span> ✗ {res.detail}</span>)}
+    </div>
+  );
+}
+
 function SettingsTab() {
   const { settings, health, refresh } = useApp();
   const [s, setS] = useState(settings);
@@ -324,7 +346,8 @@ function SettingsTab() {
       <CharacterCard s={s} setS={setS} />
       <div className="card">
         <h3>Sistem durumu</h3>
-        <p className="tiny">Mod: {health.mock ? 'Demo (API anahtarı yok)' : 'Canlı'} · Model: {health.chatModel || '—'} · Ses tanıma: {health.stt ? 'açık' : 'kapalı (klavye)'} · Ses: {health.tts || '—'}</p>
+        <p className="tiny">Mod: {health.mock ? 'Demo (API anahtarı yok)' : 'Canlı'} · Model: {health.chatModel || '—'} · Ses tanıma: {health.stt ? 'açık' : 'kapalı (klavye)'} · Ses: {health.tts || '—'}{health.ttsModel ? ` (${health.ttsModel})` : ''}</p>
+        {health.tts === 'openai' && <VoiceTest voice={s.voice} persona={`${s.characterName}, ${s.characterDescription}`} />}
       </div>
       <DeviceCard />
       <ResetCard />
@@ -391,7 +414,8 @@ const MOODS = [
   ['surprised', 'Şaşırmış'],
   ['listening', 'Dinlerken'],
 ];
-const VOICES = ['marin', 'cedar', 'coral', 'shimmer', 'nova', 'sage', 'ballad', 'alloy', 'verse', 'fable', 'ash', 'echo', 'onyx'];
+// voices of OpenAI's Realtime TTS (fable, nova, onyx are gone; the server maps them)
+const VOICES = ['marin', 'cedar', 'coral', 'shimmer', 'sage', 'ballad', 'alloy', 'verse', 'ash', 'echo'];
 
 function CharacterCard({ s, setS }) {
   const { customImage, refresh } = useApp();
