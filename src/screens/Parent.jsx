@@ -235,7 +235,7 @@ function WeekProgress() {
   return (
     <div className="card week-progress">
       <h3>Haftanın ilerlemesi — Hafta {pack?.week}</h3>
-      <p className="tiny muted">Her ders günü tüm becerileri içerir: Word Lab → Oopsies (haftanın gramer odakı) → Talk → okuma/yazma (Mektup, Keşif, Hikâye sırayla) → Sesler. Aşağıdakilerin hepsi tamamlanınca bir sonraki haftaya kendiliğinden geçilir; en geç {MAX_LESSONS}. dersten sonra geçilir (zayıf kelimeler tekrar sisteminde kalmaya devam eder).</p>
+      <p className="tiny muted">Her ders günü tüm becerileri içerir: Word Lab → Oopsies (haftanın gramer odağı) → Talk → okuma/yazma (Mektup, Keşif, Hikâye sırayla) → Sesler. Aşağıdakilerin hepsi tamamlanınca bir sonraki haftaya kendiliğinden geçilir; en geç {MAX_LESSONS}. dersten sonra geçilir (zayıf kelimeler tekrar sisteminde kalmaya devam eder).</p>
       {row(c.lessons.ok, `Tamamlanan ders: ${c.lessons.value} / en az ${c.lessons.target}`)}
       {row(c.vocab.ok, `İki farklı günde doğru bildiği kelime: ${c.vocab.value} / ${c.vocab.total} (hedef ${c.vocab.target}, %${Math.round(READY.vocabShare * 100)})`)}
       {row(c.missions.ok, `Tamamlanan konuşma görevi: ${c.missions.value} / ${c.missions.target}`)}
