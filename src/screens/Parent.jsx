@@ -274,7 +274,7 @@ function WeekTab() {
         <h3>1) Haftalık raporu indir</h3>
         <p className="tiny muted">Bu dosyayı Claude'a (Project sohbetine) gönderin; bir sonraki haftanın paketi buna göre hazırlanır.</p>
         <div className="row wrap">
-          {[7, 14].map((d) => (
+          {[7, 14, 30].map((d) => (
             <button key={d} className="btn primary" onClick={async () => download(await buildWeeklyReport(d), `pip-rapor-${new Date().toLocaleDateString('sv')}-${d}g.json`)}>Son {d} gün raporu</button>
           ))}
           <button className="btn" onClick={async () => download({ events: await events.all(), learner: await getLearner(), books: await kv.get('books', {}), letters: await kv.get('letters', {}) }, `pip-yedek-${new Date().toLocaleDateString('sv')}.json`)}>Tam yedek</button>
