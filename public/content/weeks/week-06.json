@@ -1,0 +1,779 @@
+{
+  "id": "week-06",
+  "week": 6,
+  "level": "movers",
+  "title": "Pets and me",
+  "titleTr": "Evcil hayvanlar ve ben",
+  "theme": "Pets and animals at home; describing animals; what I have and don't have",
+  "goals": {
+    "canDo": [
+      "Describe my pet or a favourite animal: It is small and white.",
+      "Say what I have got and haven't got",
+      "Say my pet's name: My cat's name is Şeker.",
+      "Say what my pet likes doing",
+      "Ask a friend: Have you got a pet?"
+    ],
+    "grammar": [
+      "is in every description: My cat is small. Her name is Şeker.",
+      "have got / has got / haven't got",
+      "my cat's name (possessive 's)",
+      "likes + -ing: She likes sleeping."
+    ],
+    "phonics": [
+      "th (this / three)",
+      "ee / ea (long e)",
+      "oo (food / book)"
+    ]
+  },
+  "focus": {
+    "title": "is ile tarif etmek + have got",
+    "errorTypes": [
+      "be_missing",
+      "verb_form",
+      "article"
+    ],
+    "ruleTr": "Bir şeyi tarif ederken İngilizcede IS gerekir: Türkçede \"Kedim küçük\" deriz ama İngilizcede \"My cat IS small\" deriz. Renkten önce A gelmez: \"My bird is black\" (a black değil). Sahip olduklarımızı HAVE GOT ile söyleriz: I have got a cat. Şeker has got a long tail.",
+    "examples": [
+      {
+        "tr": "Kedim küçük.",
+        "wrong": "My cat small.",
+        "right": "My cat is small."
+      },
+      {
+        "tr": "Kuşum siyah beyaz.",
+        "wrong": "My bird color a black and white.",
+        "right": "My bird is black and white."
+      },
+      {
+        "tr": "Kedimin adı Şeker.",
+        "wrong": "My cat is name Şeker.",
+        "right": "My cat's name is Şeker."
+      },
+      {
+        "tr": "Bir kedim var.",
+        "wrong": "I am cat.",
+        "right": "I have got a cat."
+      }
+    ],
+    "practice": [
+      {
+        "type": "choose",
+        "q": "My cat ___ small and white.",
+        "options": [
+          "is",
+          "a",
+          "have"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choose",
+        "q": "I ___ got a cat.",
+        "options": [
+          "am",
+          "have",
+          "is"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choose",
+        "q": "Şeker ___ got a long tail.",
+        "options": [
+          "have",
+          "is",
+          "has"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "choose",
+        "q": "My bird is ___ and white.",
+        "options": [
+          "black",
+          "a black",
+          "is black"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "fix",
+        "wrong": "My flower color a pink.",
+        "right": "My flower is pink."
+      },
+      {
+        "type": "fix",
+        "wrong": "My cat is name Şeker.",
+        "right": "My cat's name is Şeker."
+      },
+      {
+        "type": "build",
+        "words": [
+          "My",
+          "cat",
+          "likes",
+          "sleeping",
+          "on",
+          "my",
+          "bed"
+        ],
+        "right": "My cat likes sleeping on my bed."
+      },
+      {
+        "type": "build",
+        "words": [
+          "I",
+          "haven't",
+          "got",
+          "a",
+          "dog"
+        ],
+        "right": "I haven't got a dog."
+      }
+    ],
+    "oopsies": [
+      {
+        "wrong": "My tail orange.",
+        "right": "My tail is orange."
+      },
+      {
+        "wrong": "I have got a ears big.",
+        "right": "I have got big ears."
+      },
+      {
+        "wrong": "My sister name Mimi.",
+        "right": "My sister's name is Mimi."
+      },
+      {
+        "wrong": "Mimi like sleeping.",
+        "right": "Mimi likes sleeping."
+      },
+      {
+        "wrong": "My favourite colour a orange.",
+        "right": "My favourite colour is orange."
+      }
+    ]
+  },
+  "fixIt": [
+    "My cat is small.",
+    "My cat's name is Şeker.",
+    "I have got a cat.",
+    "She likes sleeping.",
+    "My bird is black and white.",
+    "I haven't got a dog."
+  ],
+  "vocab": [
+    {
+      "word": "pet",
+      "emoji": "🐾",
+      "tr": "evcil hayvan",
+      "phonics": "short e"
+    },
+    {
+      "word": "cat",
+      "emoji": "🐈",
+      "tr": "kedi",
+      "phonics": "short a"
+    },
+    {
+      "word": "kitten",
+      "emoji": "🐱",
+      "tr": "yavru kedi",
+      "phonics": "short i"
+    },
+    {
+      "word": "dog",
+      "emoji": "🐕",
+      "tr": "köpek",
+      "phonics": "short o"
+    },
+    {
+      "word": "puppy",
+      "emoji": "🐶",
+      "tr": "yavru köpek",
+      "phonics": "y = i"
+    },
+    {
+      "word": "rabbit",
+      "emoji": "🐇",
+      "tr": "tavşan",
+      "phonics": "short a"
+    },
+    {
+      "word": "parrot",
+      "emoji": "🦜",
+      "tr": "papağan",
+      "phonics": "short a"
+    },
+    {
+      "word": "fish",
+      "emoji": "🐠",
+      "tr": "balık",
+      "phonics": "sh"
+    },
+    {
+      "word": "tail",
+      "emoji": "🦊",
+      "tr": "kuyruk",
+      "phonics": "ai"
+    },
+    {
+      "word": "fur",
+      "emoji": "🧶",
+      "tr": "kürk, tüy",
+      "phonics": "ur"
+    },
+    {
+      "word": "whiskers",
+      "emoji": "🐈‍⬛",
+      "tr": "bıyık (hayvan)",
+      "phonics": "wh"
+    },
+    {
+      "word": "paw",
+      "emoji": "🐾",
+      "tr": "pati",
+      "phonics": "aw"
+    },
+    {
+      "word": "ears",
+      "emoji": "👂",
+      "tr": "kulaklar",
+      "phonics": "ea"
+    },
+    {
+      "word": "small",
+      "emoji": "🤏",
+      "tr": "küçük",
+      "phonics": "all"
+    },
+    {
+      "word": "big",
+      "emoji": "🐘",
+      "tr": "büyük",
+      "phonics": "short i"
+    },
+    {
+      "word": "long",
+      "emoji": "📏",
+      "tr": "uzun",
+      "phonics": "ng"
+    },
+    {
+      "word": "short",
+      "emoji": "✂️",
+      "tr": "kısa",
+      "phonics": "or"
+    },
+    {
+      "word": "soft",
+      "emoji": "☁️",
+      "tr": "yumuşak",
+      "phonics": "short o"
+    },
+    {
+      "word": "funny",
+      "emoji": "😹",
+      "tr": "komik",
+      "phonics": "y = i"
+    },
+    {
+      "word": "hungry",
+      "emoji": "🍽️",
+      "tr": "aç",
+      "phonics": "y = i"
+    },
+    {
+      "word": "sleep",
+      "emoji": "😴",
+      "tr": "uyumak",
+      "phonics": "ee"
+    },
+    {
+      "word": "feed",
+      "emoji": "🥣",
+      "tr": "beslemek",
+      "phonics": "ee"
+    },
+    {
+      "word": "food",
+      "emoji": "🍖",
+      "tr": "yemek, mama",
+      "phonics": "oo"
+    },
+    {
+      "word": "water",
+      "emoji": "💧",
+      "tr": "su",
+      "phonics": "a = o"
+    },
+    {
+      "word": "basket",
+      "emoji": "🧺",
+      "tr": "sepet",
+      "phonics": "short a"
+    },
+    {
+      "word": "mouse",
+      "emoji": "🐭",
+      "tr": "fare",
+      "phonics": "ou"
+    }
+  ],
+  "chunks": [
+    {
+      "text": "My cat's name is ...",
+      "tr": "Kedimin adı ...",
+      "example": "My cat's name is Şeker."
+    },
+    {
+      "text": "It is ... and ...",
+      "tr": "O ... ve ...",
+      "example": "It is small and white."
+    },
+    {
+      "text": "I have got ... / I haven't got ...",
+      "tr": "...m var / ...m yok",
+      "example": "I have got a cat. I haven't got a dog."
+    },
+    {
+      "text": "She likes ...ing",
+      "tr": "...mayı sever",
+      "example": "She likes sleeping on my bed."
+    },
+    {
+      "text": "Have you got a pet?",
+      "tr": "Evcil hayvanın var mı?",
+      "example": "Have you got a pet, Pip?"
+    }
+  ],
+  "talkMissions": [
+    {
+      "id": "w6-t1",
+      "title": "Meet Şeker",
+      "titleTr": "Şeker'le tanış",
+      "goal": "The child has a small cat called Şeker. Pip has never met a cat and is very curious. Ask about Şeker: colour, size, tail, ears, what she eats, where she sleeps, what she likes doing. Elicit full descriptions with is ('She is small and white') and 'She likes ...ing'. If she answers with one word, model the whole sentence and ask her to say it.",
+      "opener": "I have a big secret: I have never seen a cat! On Zoot we have no cats. Have you got a pet? Tell me about her!",
+      "targets": [
+        "My cat's name is ...",
+        "It is ... and ...",
+        "She likes ...ing"
+      ],
+      "hints": [
+        "I have got a cat.",
+        "My cat's name is Şeker.",
+        "She is small and white.",
+        "She likes sleeping on my bed."
+      ]
+    },
+    {
+      "id": "w6-t2",
+      "title": "Pip's dream pet",
+      "titleTr": "Pip'in hayal ettiği hayvan",
+      "goal": "Pip wants a pet for his spaceship and the child helps him choose. Compare animals (a rabbit, a parrot, a fish, a puppy): what they have got and haven't got, what they eat, big or small. Elicit 'It has got ...', 'It hasn't got ...', 'It is ...'. Pip makes small funny mistakes (a fish with legs) for her to correct.",
+      "opener": "I want a pet for my spaceship! Maybe a fish with four legs? Can you help me choose a good pet?",
+      "targets": [
+        "I have got ... / I haven't got ...",
+        "It is ... and ...",
+        "Have you got a pet?"
+      ],
+      "hints": [
+        "A fish hasn't got legs!",
+        "A rabbit has got long ears.",
+        "A parrot is green and red.",
+        "A puppy is funny."
+      ]
+    },
+    {
+      "id": "w6-t3",
+      "title": "Animal riddles",
+      "titleTr": "Hayvan bilmeceleri",
+      "goal": "A guessing game. Pip describes an animal in 2-3 short sentences ('It is big. It has got a long nose.') and the child guesses. Then the child describes an animal and Pip guesses (sometimes wrongly, to make her laugh and add a clue). Elicit 'It is ...' and 'It has got ...' sentences.",
+      "opener": "Let's play animal riddles! Listen: It is small. It has got long ears. It likes eating carrots. What is it?",
+      "targets": [
+        "It is ... and ...",
+        "I have got ... / I haven't got ..."
+      ],
+      "hints": [
+        "Is it a rabbit?",
+        "It is big and grey.",
+        "It has got a long nose.",
+        "Now you guess, Pip!"
+      ]
+    }
+  ],
+  "letters": [
+    {
+      "id": "w6-l1",
+      "subject": "A cat at my window!",
+      "body": "Dear friend,\nThis morning a small animal sat at my spaceship window. It was white and grey. It had got four soft paws, a long tail and long whiskers. It looked at me and said \"Miaow!\" I was very surprised. Is it a cat? Your cat is called Şeker, right? What colour is Şeker? What does she like doing?\nPip 🦊",
+      "replyPrompt": "Tell Pip about Şeker. What colour is she? What does she like doing?",
+      "replyPromptTr": "Pip'e Şeker'i anlat. Ne renk? Ne yapmayı sever?",
+      "starters": [
+        "Dear Pip,",
+        "My cat's name is Şeker.",
+        "She is",
+        "She likes"
+      ],
+      "questions": [
+        {
+          "q": "Where was the animal?",
+          "options": [
+            "At the window",
+            "In the park",
+            "On the bed"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What colour was it?",
+          "options": [
+            "Black and orange",
+            "White and grey",
+            "Brown"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did it say?",
+          "options": [
+            "Woof!",
+            "Hello!",
+            "Miaow!"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "w6-l2",
+      "subject": "Mimi's pet",
+      "body": "Dear friend,\nMy little sister Mimi has got a pet. It is a moon-snail! It is very slow and very small. It has got two long eyes and a purple shell. It likes eating moon-flowers and it likes sleeping all day. Its name is Zippy, but Zippy is never fast! Mimi loves Zippy. Have you got a pet or a favourite animal?\nPip 🦊",
+      "replyPrompt": "Tell Pip about your pet or your favourite animal. What has it got?",
+      "replyPromptTr": "Pip'e evcil hayvanını ya da en sevdiğin hayvanı anlat. Nesi var?",
+      "starters": [
+        "Dear Pip,",
+        "My favourite animal is",
+        "It has got",
+        "It likes"
+      ],
+      "questions": [
+        {
+          "q": "What is Mimi's pet?",
+          "options": [
+            "A cat",
+            "A moon-snail",
+            "A fish"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What colour is its shell?",
+          "options": [
+            "Purple",
+            "Green",
+            "Yellow"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Is Zippy fast?",
+          "options": [
+            "Yes, very fast",
+            "Sometimes",
+            "No, never"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "w6-l3",
+      "subject": "Pet food",
+      "body": "Dear friend,\nI want to be a good pet friend. What do pets eat? On Zoot, our animals eat stars and moon-cake. I think cats like cake. Is that right? Do cats like fish? Do they drink milk or water? What does Şeker eat? When do you feed her?\nPip 🦊",
+      "replyPrompt": "Tell Pip what Şeker eats and drinks. When do you feed her?",
+      "replyPromptTr": "Pip'e Şeker'in ne yiyip içtiğini anlat. Onu ne zaman beslersin?",
+      "starters": [
+        "Dear Pip,",
+        "Şeker eats",
+        "She drinks",
+        "I feed her in the"
+      ],
+      "questions": [
+        {
+          "q": "What do animals on Zoot eat?",
+          "options": [
+            "Fish",
+            "Stars and moon-cake",
+            "Carrots"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does Pip want to be?",
+          "options": [
+            "A good pet friend",
+            "A cat",
+            "A teacher"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What does Pip think cats like?",
+          "options": [
+            "Milk",
+            "Water",
+            "Cake"
+          ],
+          "answer": 2
+        }
+      ]
+    }
+  ],
+  "story": {
+    "title": "My pet and me",
+    "prompt": "Make a 4-page book about Şeker (or your favourite animal). Draw a picture for every page.",
+    "promptTr": "Şeker (ya da en sevdiğin hayvan) hakkında 4 sayfalık bir kitap yap. Her sayfaya bir resim çiz.",
+    "commonTiles": [
+      "I",
+      "She",
+      "It",
+      "is",
+      "has got",
+      "a",
+      "the",
+      "and",
+      "my",
+      "likes",
+      "."
+    ],
+    "pages": [
+      {
+        "prompt": "Page 1: Who is your pet? What is her name?",
+        "promptTr": "Sayfa 1: Evcil hayvanın kim? Adı ne?",
+        "starters": [
+          "I have got a ...",
+          "My cat's name is ..."
+        ],
+        "tiles": [
+          "have got",
+          "cat",
+          "kitten",
+          "My cat's name",
+          "Şeker",
+          "pet",
+          "small",
+          "white"
+        ]
+      },
+      {
+        "prompt": "Page 2: What does she look like?",
+        "promptTr": "Sayfa 2: Neye benziyor?",
+        "starters": [
+          "She is ...",
+          "She has got ..."
+        ],
+        "tiles": [
+          "small",
+          "big",
+          "white",
+          "grey",
+          "soft",
+          "long",
+          "short",
+          "tail",
+          "ears",
+          "whiskers",
+          "four",
+          "paws"
+        ]
+      },
+      {
+        "prompt": "Page 3: What does she like doing?",
+        "promptTr": "Sayfa 3: Ne yapmayı sever?",
+        "starters": [
+          "She likes ...ing",
+          "She doesn't like ..."
+        ],
+        "tiles": [
+          "sleeping",
+          "playing",
+          "eating",
+          "jumping",
+          "on",
+          "my",
+          "bed",
+          "with",
+          "a ball",
+          "fish",
+          "doesn't like"
+        ]
+      },
+      {
+        "prompt": "Page 4: What do you do together?",
+        "promptTr": "Sayfa 4: Birlikte ne yaparsınız?",
+        "starters": [
+          "I feed her ...",
+          "We play ..."
+        ],
+        "tiles": [
+          "feed",
+          "her",
+          "We",
+          "play",
+          "in the morning",
+          "at night",
+          "love",
+          "food",
+          "water",
+          "together",
+          "happy"
+        ]
+      }
+    ]
+  },
+  "explorer": [
+    {
+      "id": "w6-e1",
+      "title": "Why have cats got whiskers?",
+      "emoji": "🐈",
+      "text": "Cats have got long whiskers on their face. Whiskers are not only beautiful. They help cats in the dark! A cat can feel the air with its whiskers. It can feel a small mouse near it. Whiskers also tell the cat: Can I go through this hole? A cat's whiskers are as wide as its body.",
+      "facts": [
+        "Whiskers help cats in the dark.",
+        "A cat can feel the air with its whiskers.",
+        "Whiskers are as wide as the cat's body."
+      ],
+      "questions": [
+        {
+          "q": "When do whiskers help cats?",
+          "options": [
+            "In the dark",
+            "In the water",
+            "When they eat"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What can a cat feel with its whiskers?",
+          "options": [
+            "Music",
+            "The air",
+            "The sun"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How wide are a cat's whiskers?",
+          "options": [
+            "As wide as its tail",
+            "As wide as a car",
+            "As wide as its body"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "w6-e2",
+      "title": "Animal babies",
+      "emoji": "🐣",
+      "text": "Many animal babies have got special names. A baby cat is a kitten. A baby dog is a puppy. A baby sheep is a lamb, and a baby horse is a foal. Kittens can't see when they are born. Their eyes open after about ten days. Puppies sleep a lot: about twenty hours every day!",
+      "facts": [
+        "A baby cat is a kitten.",
+        "A baby sheep is a lamb.",
+        "Puppies sleep about twenty hours a day."
+      ],
+      "questions": [
+        {
+          "q": "What is a baby dog?",
+          "options": [
+            "A kitten",
+            "A puppy",
+            "A lamb"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "When do kittens open their eyes?",
+          "options": [
+            "After about ten days",
+            "After one year",
+            "At once"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "How long do puppies sleep?",
+          "options": [
+            "Two hours",
+            "Ten minutes",
+            "About twenty hours a day"
+          ],
+          "answer": 2
+        }
+      ]
+    }
+  ],
+  "phonics": [
+    {
+      "pattern": "th",
+      "grapheme": "th",
+      "sound": "/θ/ /ð/",
+      "words": [
+        "this",
+        "that",
+        "three",
+        "thin",
+        "bath",
+        "mouth",
+        "with"
+      ],
+      "distractors": [
+        "sit",
+        "fan",
+        "tap",
+        "dish"
+      ]
+    },
+    {
+      "pattern": "ee / ea (long e)",
+      "grapheme": "ee",
+      "sound": "/iː/",
+      "words": [
+        "sleep",
+        "feed",
+        "tree",
+        "green",
+        "sea",
+        "eat",
+        "read"
+      ],
+      "distractors": [
+        "bed",
+        "sit",
+        "red",
+        "hen"
+      ]
+    },
+    {
+      "pattern": "oo",
+      "grapheme": "oo",
+      "sound": "/uː/ /ʊ/",
+      "words": [
+        "food",
+        "moon",
+        "zoo",
+        "spoon",
+        "book",
+        "look",
+        "foot"
+      ],
+      "distractors": [
+        "dog",
+        "cup",
+        "box",
+        "sun"
+      ]
+    }
+  ]
+}

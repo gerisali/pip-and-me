@@ -1,0 +1,779 @@
+{
+  "id": "week-07",
+  "week": 7,
+  "level": "movers",
+  "title": "Games in the park",
+  "titleTr": "Parkta oyunlar",
+  "theme": "Playground games, the park, where things are; rules and turns",
+  "goals": {
+    "canDo": [
+      "Say where things are: The ball is under the tree.",
+      "Describe a place: There is a slide. There are two swings.",
+      "Explain a simple game: First you ..., then you ...",
+      "Invite a friend: Let's play ...! / Do you want to play ...?",
+      "Talk about whose turn it is: It's my turn!"
+    ],
+    "grammar": [
+      "there is / there are",
+      "in / on / under / next to / behind",
+      "is in every sentence: The ball is under the tree.",
+      "Let's + verb",
+      "recycle: at + time, on + day, like + -ing"
+    ],
+    "phonics": [
+      "ar (park)",
+      "or (ball / sport)",
+      "ai / ay (rain / play)"
+    ]
+  },
+  "focus": {
+    "title": "Nerede? there is / there are + in / on / under / next to",
+    "errorTypes": [
+      "preposition",
+      "be_missing",
+      "word_order"
+    ],
+    "ruleTr": "Bir şeyin nerede olduğunu söylerken IS + yer kelimesi kullanırız: \"The ball IS under the tree.\" Türkçede \"Top ağacın altında\" deriz, İngilizcede \"is\" unutulmaz. Bir yerde ne olduğunu söylerken: There is a slide (bir tane), There are two swings (birden çok).",
+    "examples": [
+      {
+        "tr": "Top ağacın altında.",
+        "wrong": "The ball under the tree.",
+        "right": "The ball is under the tree."
+      },
+      {
+        "tr": "Parkta bir kaydırak var.",
+        "wrong": "Park have a slide.",
+        "right": "There is a slide in the park."
+      },
+      {
+        "tr": "İki salıncak var.",
+        "wrong": "There is two swings.",
+        "right": "There are two swings."
+      },
+      {
+        "tr": "Cumartesi günleri parka giderim.",
+        "wrong": "Park on Saturday.",
+        "right": "I go to the park on Saturdays."
+      }
+    ],
+    "practice": [
+      {
+        "type": "choose",
+        "q": "The ball is ___ the tree. (ağacın altında)",
+        "options": [
+          "under",
+          "on",
+          "at"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choose",
+        "q": "There ___ two swings in the park.",
+        "options": [
+          "is",
+          "are",
+          "am"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "choose",
+        "q": "The cat is ___ the bench. (bankın üstünde)",
+        "options": [
+          "under",
+          "at",
+          "on"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "choose",
+        "q": "I go to the park ___ Saturdays.",
+        "options": [
+          "on",
+          "in",
+          "at"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "choose",
+        "q": "The game starts ___ four o'clock.",
+        "options": [
+          "on",
+          "at",
+          "in"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "fix",
+        "wrong": "My friends game play dodgeball.",
+        "right": "My friends and I play dodgeball."
+      },
+      {
+        "type": "fix",
+        "wrong": "The dog next to the slide.",
+        "right": "The dog is next to the slide."
+      },
+      {
+        "type": "build",
+        "words": [
+          "There",
+          "is",
+          "a",
+          "big",
+          "tree",
+          "in",
+          "the",
+          "park"
+        ],
+        "right": "There is a big tree in the park."
+      },
+      {
+        "type": "build",
+        "words": [
+          "Let's",
+          "play",
+          "tag",
+          "with",
+          "my",
+          "friends"
+        ],
+        "right": "Let's play tag with my friends."
+      }
+    ],
+    "oopsies": [
+      {
+        "wrong": "My ball in the tree.",
+        "right": "My ball is in the tree."
+      },
+      {
+        "wrong": "There is three swings.",
+        "right": "There are three swings."
+      },
+      {
+        "wrong": "The ball is in under the bench.",
+        "right": "The ball is under the bench."
+      },
+      {
+        "wrong": "I like play dodgeball.",
+        "right": "I like playing dodgeball."
+      },
+      {
+        "wrong": "We play in Sunday.",
+        "right": "We play on Sunday."
+      }
+    ]
+  },
+  "fixIt": [
+    "The ball is under the tree.",
+    "There is a slide in the park.",
+    "There are two swings.",
+    "Let's play dodgeball!",
+    "It's my turn!",
+    "I like playing tag with my friends."
+  ],
+  "vocab": [
+    {
+      "word": "park",
+      "emoji": "🏞️",
+      "tr": "park",
+      "phonics": "ar"
+    },
+    {
+      "word": "slide",
+      "emoji": "🛝",
+      "tr": "kaydırak",
+      "phonics": "i_e"
+    },
+    {
+      "word": "swing",
+      "emoji": "🪢",
+      "tr": "salıncak",
+      "phonics": "ng"
+    },
+    {
+      "word": "bench",
+      "emoji": "🪑",
+      "tr": "bank",
+      "phonics": "ch"
+    },
+    {
+      "word": "tree",
+      "emoji": "🌳",
+      "tr": "ağaç",
+      "phonics": "ee"
+    },
+    {
+      "word": "grass",
+      "emoji": "🌱",
+      "tr": "çimen",
+      "phonics": "short a"
+    },
+    {
+      "word": "ball",
+      "emoji": "⚽",
+      "tr": "top",
+      "phonics": "all"
+    },
+    {
+      "word": "dodgeball",
+      "emoji": "🔴",
+      "tr": "yakartop",
+      "phonics": "dge"
+    },
+    {
+      "word": "tag",
+      "emoji": "🏃",
+      "tr": "kovalamaca (ebelemece)",
+      "phonics": "short a"
+    },
+    {
+      "word": "count",
+      "emoji": "🔢",
+      "tr": "saymak",
+      "phonics": "ou"
+    },
+    {
+      "word": "hide",
+      "emoji": "🫣",
+      "tr": "saklanmak",
+      "phonics": "i_e"
+    },
+    {
+      "word": "run",
+      "emoji": "🏃‍♀️",
+      "tr": "koşmak",
+      "phonics": "short u"
+    },
+    {
+      "word": "jump",
+      "emoji": "🤸",
+      "tr": "zıplamak",
+      "phonics": "short u"
+    },
+    {
+      "word": "climb",
+      "emoji": "🧗",
+      "tr": "tırmanmak",
+      "phonics": "silent b"
+    },
+    {
+      "word": "turn",
+      "emoji": "🔄",
+      "tr": "sıra (oyunda)",
+      "phonics": "ur"
+    },
+    {
+      "word": "win",
+      "emoji": "🏆",
+      "tr": "kazanmak",
+      "phonics": "short i"
+    },
+    {
+      "word": "team",
+      "emoji": "👫",
+      "tr": "takım",
+      "phonics": "ea"
+    },
+    {
+      "word": "under",
+      "emoji": "⬇️",
+      "tr": "altında",
+      "phonics": "short u"
+    },
+    {
+      "word": "on",
+      "emoji": "⬆️",
+      "tr": "üstünde",
+      "phonics": "short o"
+    },
+    {
+      "word": "in",
+      "emoji": "📦",
+      "tr": "içinde",
+      "phonics": "short i"
+    },
+    {
+      "word": "near",
+      "emoji": "↔️",
+      "tr": "yakınında",
+      "phonics": "ea"
+    },
+    {
+      "word": "behind",
+      "emoji": "🔙",
+      "tr": "arkasında",
+      "phonics": "i_e"
+    },
+    {
+      "word": "Sunday",
+      "emoji": "☀️",
+      "tr": "pazar",
+      "phonics": "ay"
+    },
+    {
+      "word": "friend",
+      "emoji": "🧑‍🤝‍🧑",
+      "tr": "arkadaş",
+      "phonics": "ie"
+    }
+  ],
+  "chunks": [
+    {
+      "text": "The ... is under / on / next to the ...",
+      "tr": "... ...nın altında / üstünde / yanında",
+      "example": "The ball is under the tree."
+    },
+    {
+      "text": "There is ... / There are ...",
+      "tr": "... var",
+      "example": "There is a slide. There are two swings."
+    },
+    {
+      "text": "Let's play ...!",
+      "tr": "Hadi ... oynayalım!",
+      "example": "Let's play dodgeball!"
+    },
+    {
+      "text": "It's my turn! / It's your turn!",
+      "tr": "Sıra bende! / Sıra sende!",
+      "example": "It's your turn, Pip!"
+    },
+    {
+      "text": "First you ..., then you ...",
+      "tr": "Önce ..., sonra ...",
+      "example": "First you throw the ball, then you run."
+    }
+  ],
+  "talkMissions": [
+    {
+      "id": "w7-t1",
+      "title": "Teach Pip dodgeball",
+      "titleTr": "Pip'e yakartop öğret",
+      "goal": "The child loves 'yakartop' (dodgeball) and plays it with friends in the park. Pip has never played it. Ask her to explain the game step by step: two teams, throw the ball, run, jump, who wins. Elicit 'First you ..., then you ...', 'You throw the ball', 'Let's play ...!'. Accept 'yakartop' warmly and teach the word 'dodgeball'.",
+      "opener": "You told me about yakartop! In English we call it dodgeball. I really want to play. How do you play it? What do you do first?",
+      "targets": [
+        "First you ..., then you ...",
+        "Let's play ...!",
+        "It's my turn! / It's your turn!"
+      ],
+      "hints": [
+        "There are two teams.",
+        "First you throw the ball.",
+        "Then you run and jump.",
+        "Let's play dodgeball, Pip!"
+      ]
+    },
+    {
+      "id": "w7-t2",
+      "title": "Where is my ball?",
+      "titleTr": "Topum nerede?",
+      "goal": "Pip lost his things in the park (his ball, his hat, his space-map). The child helps him find them by asking and saying where things are. Pip guesses wrong places so she can correct: 'No, it's under the bench!'. Elicit 'The ... is under / on / next to / behind the ...' with is, and 'There is / There are'.",
+      "opener": "Oh no! I lost my ball in the park. There is a big tree, a slide and a bench. Is my ball on the slide? Can you help me find it?",
+      "targets": [
+        "The ... is under / on / next to the ...",
+        "There is ... / There are ..."
+      ],
+      "hints": [
+        "Your ball is under the tree.",
+        "It's next to the bench.",
+        "There is a slide.",
+        "There are two swings."
+      ]
+    },
+    {
+      "id": "w7-t3",
+      "title": "My weekend with friends",
+      "titleTr": "Arkadaşlarımla hafta sonum",
+      "goal": "Recycle week 5: what she does on Saturdays and Sundays with her friends, what time things start, which games she likes playing. Ask about her friends' names and what they like playing. Elicit 'On Saturdays I ...', 'It starts at ...', 'I like playing ...', 'My friend likes ...ing'.",
+      "opener": "On Zoot I play with Mimi every weekend. Who do you play with? What do you do on Saturdays and Sundays?",
+      "targets": [
+        "Let's play ...!",
+        "There is ... / There are ..."
+      ],
+      "hints": [
+        "On Saturdays I play volleyball.",
+        "On Sundays I go to the park.",
+        "My friends and I play dodgeball.",
+        "I like playing tag."
+      ]
+    }
+  ],
+  "letters": [
+    {
+      "id": "w7-l1",
+      "subject": "Dodgeball on Zoot",
+      "body": "Dear friend,\nThank you for telling me about dodgeball! I taught it to Mimi and her friends. There were two teams. First I threw the ball, then everybody ran. Mimi jumped very high, so the ball didn't hit her. Then it was my turn. The ball hit my tail! I was out. We laughed a lot. Who is the best player in your team? What do you like doing in the game: throwing, running or jumping?\nPip 🦊",
+      "replyPrompt": "Tell Pip about dodgeball with your friends. What do you like doing in the game?",
+      "replyPromptTr": "Pip'e arkadaşlarınla yakartopu anlat. Oyunda en çok ne yapmayı seversin?",
+      "starters": [
+        "Dear Pip,",
+        "I like",
+        "My friend",
+        "There are"
+      ],
+      "questions": [
+        {
+          "q": "Who did Pip teach dodgeball to?",
+          "options": [
+            "Mimi and her friends",
+            "His teacher",
+            "A cat"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Why didn't the ball hit Mimi?",
+          "options": [
+            "She ran home",
+            "She jumped very high",
+            "She was not there"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did the ball hit?",
+          "options": [
+            "Pip's nose",
+            "Mimi's hat",
+            "Pip's tail"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "w7-l2",
+      "subject": "A map of my park",
+      "body": "Dear friend,\nI drew a map of the park near my spaceship. There is a big tree in the middle. There are three swings next to the tree. The slide is behind the swings, and there is a small bench under the tree. My favourite place is the slide. Can you draw a map of your park? What is there? Where is your favourite place?\nPip 🦊",
+      "replyPrompt": "Tell Pip about your park. What is there? Where is your favourite place?",
+      "replyPromptTr": "Pip'e parkını anlat. Neler var? En sevdiğin yer neresi?",
+      "starters": [
+        "Dear Pip,",
+        "In my park there is",
+        "There are",
+        "My favourite place is"
+      ],
+      "questions": [
+        {
+          "q": "What is in the middle of the park?",
+          "options": [
+            "A slide",
+            "A big tree",
+            "A bench"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How many swings are there?",
+          "options": [
+            "Three",
+            "Two",
+            "One"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Where is the bench?",
+          "options": [
+            "Behind the slide",
+            "On the swings",
+            "Under the tree"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "w7-l3",
+      "subject": "Hide and seek",
+      "body": "Dear friend,\nYesterday Mimi and I played hide and seek. Mimi counted to ten. I hid behind a big rock, but my orange tail was not behind the rock! Mimi found me very fast. Then it was my turn to count. Mimi hid in a box. I looked under the bed, on the shelf and behind the door. Where was she? In the box! Where do you like hiding?\nPip 🦊",
+      "replyPrompt": "Tell Pip where you like hiding when you play hide and seek.",
+      "replyPromptTr": "Pip'e saklambaç oynarken nereye saklanmayı sevdiğini anlat.",
+      "starters": [
+        "Dear Pip,",
+        "I like hiding",
+        "behind the",
+        "under the"
+      ],
+      "questions": [
+        {
+          "q": "Where did Pip hide?",
+          "options": [
+            "Behind a big rock",
+            "In a box",
+            "Under the bed"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Why did Mimi find Pip fast?",
+          "options": [
+            "He laughed",
+            "His tail was not behind the rock",
+            "He was on the slide"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Where was Mimi?",
+          "options": [
+            "Behind the door",
+            "On the shelf",
+            "In the box"
+          ],
+          "answer": 2
+        }
+      ]
+    }
+  ],
+  "story": {
+    "title": "A day in the park",
+    "prompt": "Make a 4-page book about a day in the park with your friends. Draw a picture for every page.",
+    "promptTr": "Arkadaşlarınla parkta bir gün hakkında 4 sayfalık bir kitap yap. Her sayfaya bir resim çiz.",
+    "commonTiles": [
+      "I",
+      "We",
+      "There is",
+      "There are",
+      "is",
+      "a",
+      "the",
+      "and",
+      "my",
+      "in",
+      "on",
+      "under",
+      "."
+    ],
+    "pages": [
+      {
+        "prompt": "Page 1: What is there in your park?",
+        "promptTr": "Sayfa 1: Parkında neler var?",
+        "starters": [
+          "There is a ...",
+          "There are ..."
+        ],
+        "tiles": [
+          "park",
+          "big",
+          "tree",
+          "slide",
+          "two",
+          "three",
+          "swings",
+          "bench",
+          "grass",
+          "green"
+        ]
+      },
+      {
+        "prompt": "Page 2: Who do you play with? What do you play?",
+        "promptTr": "Sayfa 2: Kiminle oynarsın? Ne oynarsın?",
+        "starters": [
+          "I play with ...",
+          "We play ..."
+        ],
+        "tiles": [
+          "play",
+          "with",
+          "friends",
+          "dodgeball",
+          "tag",
+          "hide and seek",
+          "football",
+          "volleyball",
+          "on Saturdays",
+          "on Sundays"
+        ]
+      },
+      {
+        "prompt": "Page 3: Where do you hide? Where is the ball?",
+        "promptTr": "Sayfa 3: Nereye saklanırsın? Top nerede?",
+        "starters": [
+          "I hide behind ...",
+          "The ball is ..."
+        ],
+        "tiles": [
+          "hide",
+          "behind",
+          "next to",
+          "under",
+          "tree",
+          "slide",
+          "bench",
+          "ball",
+          "is",
+          "on"
+        ]
+      },
+      {
+        "prompt": "Page 4: Who wins? How do you feel?",
+        "promptTr": "Sayfa 4: Kim kazanır? Nasıl hissedersin?",
+        "starters": [
+          "My team ...",
+          "I am ..."
+        ],
+        "tiles": [
+          "My team",
+          "wins",
+          "It's my turn",
+          "happy",
+          "tired",
+          "funny",
+          "we",
+          "laugh",
+          "go home",
+          "at six o'clock"
+        ]
+      }
+    ]
+  },
+  "explorer": [
+    {
+      "id": "w7-e1",
+      "title": "Why do we go up and down on a swing?",
+      "emoji": "🛝",
+      "text": "When you sit on a swing, you go forward and back, up and down. At the top, you stop for a very short time. Then you fall down and go fast at the bottom. When you push your legs out at the right time, you go higher! A long swing moves slowly. A short swing moves fast.",
+      "facts": [
+        "At the top, a swing stops for a very short time.",
+        "You go fast at the bottom.",
+        "A long swing moves slowly."
+      ],
+      "questions": [
+        {
+          "q": "Where does the swing stop for a short time?",
+          "options": [
+            "At the top",
+            "At the bottom",
+            "In the grass"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Where do you go fast?",
+          "options": [
+            "At the top",
+            "At the bottom",
+            "On the bench"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which swing moves slowly?",
+          "options": [
+            "A short swing",
+            "A red swing",
+            "A long swing"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "w7-e2",
+      "title": "Animals that play",
+      "emoji": "🦦",
+      "text": "Children are not the only players! Young animals play too. Puppies and kittens play tag and jump on each other. Otters slide down muddy hills into the water, again and again. Young monkeys play chase in the trees. Playing helps animals learn to run, jump and catch. It also helps them make friends.",
+      "facts": [
+        "Young animals play too.",
+        "Otters slide down muddy hills.",
+        "Playing helps animals learn and make friends."
+      ],
+      "questions": [
+        {
+          "q": "Which animals slide down muddy hills?",
+          "options": [
+            "Otters",
+            "Cats",
+            "Fish"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Where do young monkeys play chase?",
+          "options": [
+            "In the water",
+            "In the trees",
+            "Under the bench"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does playing help animals do?",
+          "options": [
+            "Sleep more",
+            "Eat more",
+            "Learn and make friends"
+          ],
+          "answer": 2
+        }
+      ]
+    }
+  ],
+  "phonics": [
+    {
+      "pattern": "ar",
+      "grapheme": "ar",
+      "sound": "/ɑː/",
+      "words": [
+        "park",
+        "car",
+        "star",
+        "farm",
+        "dark",
+        "party",
+        "garden"
+      ],
+      "distractors": [
+        "cat",
+        "hat",
+        "bag",
+        "man"
+      ]
+    },
+    {
+      "pattern": "or / all",
+      "grapheme": "or",
+      "sound": "/ɔː/",
+      "words": [
+        "sport",
+        "short",
+        "horse",
+        "fork",
+        "ball",
+        "tall",
+        "small"
+      ],
+      "distractors": [
+        "dog",
+        "box",
+        "hot",
+        "top"
+      ]
+    },
+    {
+      "pattern": "ai / ay",
+      "grapheme": "ay",
+      "sound": "/eɪ/",
+      "words": [
+        "play",
+        "day",
+        "Sunday",
+        "rain",
+        "train",
+        "tail",
+        "wait"
+      ],
+      "distractors": [
+        "bed",
+        "hat",
+        "pen",
+        "net"
+      ]
+    }
+  ]
+}
