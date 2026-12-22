@@ -40,6 +40,18 @@ const SAFE_REDIRECT = {
   emotion: 'calm',
 };
 
+// page_text is her page with small fixes. If the model wrote something else (its own reply, new sentences), keep her text.
+function cleanPageText(pageText, childText) {
+  const words = (s) => String(s || '').toLowerCase().match(/[a-zçğıöşü']+/g) || [];
+  const mine = words(childText);
+  const theirs = words(pageText);
+  if (!pageText || !mine.length) return childText || pageText || '';
+  const set = new Set(mine);
+  const kept = theirs.filter((w) => set.has(w)).length / theirs.length;
+  if (theirs.length > mine.length * 1.6 + 4 || kept < 0.5) return childText;
+  return pageText;
+}
+
 // ---------- /api/health ----------
 export async function health(req) {
   if (!authorized(req)) return json({ error: 'unauthorized' }, 401);
@@ -132,6 +144,7 @@ export async function chat(req) {
   if (outMod.flagged) return json({ ...SAFE_REDIRECT, analysis: out.analysis, moderated: true });
 
   out.analysis = cleanAnalysis(out.analysis, lastChild, mode);
+  if (mode === 'story') out.page_text = cleanPageText(out.page_text, lastChild);
   if (mode === 'talk') out.super_sentence = ctx.superAllowed ? cleanSuper(out.super_sentence, lastChild) : null;
   return json({ ...out, usage: d.usage });
 }
@@ -150,12 +163,12 @@ export async function transcribe(req) {
   fd.append('model', config.sttModel);
   const prompt = form.get('prompt');
   if (config.sttModel === 'gpt-transcribe') {
-    fd.append('languages[]', 'en');
-    fd.append('languages[]', 'tr');
+    for (const l of config.sttLanguages) fd.append('languages[]', l);
   } else {
-    fd.append('language', 'en');
+    fd.append('language', config.sttLanguages[0] || 'en');
   }
-  if (prompt) fd.append('prompt', String(prompt).slice(0, 800));
+  const hint = 'A 9-year-old Turkish girl speaking English with a Turkish accent. Write English words in normal English spelling (go to, volleyball, football, big, catching).';
+  fd.append('prompt', `${hint} ${prompt ? String(prompt) : ''}`.slice(0, 800));
   const r = await fetch('https://api.openai.com/v1/audio/transcriptions', {
     method: 'POST',
     headers: { authorization: `Bearer ${config.openaiKey}` },

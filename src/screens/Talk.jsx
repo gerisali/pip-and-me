@@ -211,7 +211,7 @@ function Conversation({ mission }) {
               send(t, { typed: true });
             }}
           >
-            <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Type in English…" autoCapitalize="sentences" />
+            <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Type in English…" autoCapitalize="sentences" lang="en" />
             <button className="btn primary" disabled={busy} aria-label="Send"><Icon name="send" size={20} /></button>
           </form>
         ) : (

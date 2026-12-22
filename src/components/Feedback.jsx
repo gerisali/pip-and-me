@@ -10,11 +10,22 @@ import Mic from './Mic.jsx';
 import Icon from './Icon.jsx';
 
 const words = (s) => String(s || '').toLowerCase().replace(/[’']/g, "'").replace(/[^a-z' ]+/g, ' ').split(/\s+/).filter(Boolean);
+// Generous: 70% of the target words heard. Speech recognition and iPad dictation sometimes
+// glue or split words ("goto" for "go to", "volley ball"), so those count too.
 export function saidSentence(target, heard) {
   const t = words(target);
-  const h = new Set(words(heard));
+  const h = words(heard);
   if (!t.length) return false;
-  return t.filter((w) => h.has(w)).length / t.length >= 0.7;
+  const glued = h.join('');
+  const seen = new Set(h);
+  for (let i = 0; i + 1 < h.length; i++) seen.add(h[i] + h[i + 1]);
+  let hit = 0;
+  for (let i = 0; i < t.length; i++) {
+    if (seen.has(t[i])) hit++;
+    else if (i + 1 < t.length && seen.has(t[i] + t[i + 1])) { hit += 2; i++; }
+    else if (t[i].length >= 4 && glued.includes(t[i])) hit++;
+  }
+  return hit / t.length >= 0.7;
 }
 const shuffle = (a) => {
   const out = a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);

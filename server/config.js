@@ -12,8 +12,12 @@ export const config = {
   chatModel: env('CHAT_MODEL', 'claude-haiku-5-5'),
   chatEffort: env('CHAT_EFFORT', 'low'),
 
-  // Speech-to-text. gpt-transcribe hears English AND Turkish, so switches to Turkish get logged.
+  // Speech-to-text.
   sttModel: env('STT_MODEL', 'gpt-transcribe'),
+  // Languages the transcriber may write. English only: with 'en,tr' her accented English was
+  // written in Turkish spelling ("futbol", "Bir tree", "kitchening"). Turkish words she uses still
+  // come through in Latin letters and Claude spots them.
+  sttLanguages: env('STT_LANGUAGES', 'en').split(',').map((x) => x.trim()).filter(Boolean),
 
   // Text-to-speech. 'openai' | 'browser'.
   // The Speech API models (gpt-4o-mini-tts, tts-1) shut down 2027-01-06; gpt-realtime-2.1-mini

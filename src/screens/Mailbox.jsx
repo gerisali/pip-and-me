@@ -10,6 +10,7 @@ import { applyAnalysis, addStars } from '../lib/learner.js';
 import { markPlanItem } from '../lib/content.js';
 import { buildCtx } from '../lib/ctx.js';
 import { useSession } from '../lib/session.js';
+import Mic from '../components/Mic.jsx';
 
 export default function Mailbox() {
   const { pack, go, settings } = useApp();
@@ -41,7 +42,7 @@ export default function Mailbox() {
 }
 
 function Letter({ letter, saved, onBack }) {
-  const { pack, settings } = useApp();
+  const { pack, settings, health } = useApp();
   const session = useSession('mailbox', { letterId: letter.id });
   const [text, setText] = useState(saved?.reply || '');
   const [pipReply, setPipReply] = useState(saved?.pipReply || null);
@@ -107,7 +108,15 @@ function Letter({ letter, saved, onBack }) {
                 <button key={s} className="chip" onClick={() => insert(s)}>{s}</button>
               ))}
             </div>
-            <textarea ref={ta} rows={6} value={text} onChange={(e) => setText(e.target.value)} placeholder="Dear Pip, …" autoCapitalize="sentences" spellCheck={false} />
+            <textarea ref={ta} rows={6} value={text} onChange={(e) => setText(e.target.value)} placeholder="Dear Pip, …" autoCapitalize="sentences" spellCheck={false} lang="en" autoCorrect="off" />
+            {health.stt && (
+              <Mic
+                small
+                label="Or say it · Ya da söyle"
+                prompt={`A child dictating a reply to a letter. ${letter.replyPrompt || ''}`}
+                onText={(t) => t && setText((x) => (x ? x.trim() + ' ' : '') + t)}
+              />
+            )}
             {err && <p className="error">{err}</p>}
             <button className="btn primary big" onClick={send} disabled={busy}>{busy ? 'Sending…' : <>Send to {settings.characterName} <Icon name="send" size={20} /></>}</button>
           </>

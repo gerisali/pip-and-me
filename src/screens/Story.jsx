@@ -144,7 +144,7 @@ export default function Story() {
                 <button key={s} className="chip" onClick={() => setPage({ text: (page.text ? page.text + ' ' : '') + s + ' ', corrected: '' })}>{s}</button>
               ))}
             </div>
-            <textarea rows={4} value={page.text} onChange={(e) => setPage({ text: e.target.value, corrected: '' })} placeholder="Write your page here…" autoCapitalize="sentences" spellCheck={false} />
+            <textarea rows={4} value={page.text} onChange={(e) => setPage({ text: e.target.value, corrected: '' })} placeholder="Write your page here…" autoCapitalize="sentences" spellCheck={false} lang="en" autoCorrect="off" />
             {health.stt && (
               <Mic label="Or say it · Ya da söyle" onText={(t) => t && setPage({ text: (page.text ? page.text + ' ' : '') + t, corrected: '' })} prompt={`A child dictating a page of her story: ${pp.prompt}`} />
             )}
